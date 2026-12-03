@@ -242,6 +242,16 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "job-funnel",
+    name: "Job Funnel",
+    tier: "building",
+    year: "2026",
+    blurb:
+      "A tracker for my own job search. It reads job-search email, read-only, and has a model classify each message. It acts on its own only when it's confident and the employer is named; everything else goes to a queue for me to review.",
+    stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "LLM classification"],
+    screens: [],
+  },
+  {
     slug: "oakcooper",
     name: "oakcooper.com",
     tier: "building",
@@ -272,3 +282,6 @@ export const PROJECTS: Project[] = [
     hidden: true,
   },
 ];
+
+/** What the Work section renders, and what the hero's project count counts. */
+export const VISIBLE_PROJECTS = PROJECTS.filter((project) => !project.hidden);
