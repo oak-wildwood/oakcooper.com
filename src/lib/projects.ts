@@ -273,13 +273,14 @@ export const PROJECTS: Project[] = [
   {
     slug: "recipe-site",
     name: "Recipe Site",
-    tier: "planned",
-    year: "—",
+    tier: "building",
+    year: "2026",
     blurb:
-      "A place for the recipes that already work. Angular on purpose: eight years of it in production (2014–2022) and nothing public to point at.",
-    stack: ["Angular", "TypeScript", "Signals"],
+      "A place for the recipes that already work, on pages that import cleanly into AnyList. Server-rendered Angular on purpose: eight years of it in production (2014–2022) and nothing public to point at.",
+    stack: ["Angular", "TypeScript", "Signals", "SSR", "Supabase"],
+    repo: "https://github.com/oak-wildwood/family-meal",
+    live: "https://family-meal-ten.vercel.app",
     screens: [],
-    hidden: true,
   },
 ];
 
