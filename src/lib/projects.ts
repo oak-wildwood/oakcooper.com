@@ -247,8 +247,8 @@ export const PROJECTS: Project[] = [
     tier: "building",
     year: "2026",
     blurb:
-      "A tracker for my own job search. It reads job-search email, read-only, and has a model classify each message. It acts on its own only when it's confident and the employer is named; everything else goes to a queue for me to review.",
-    stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "LLM classification"],
+      "A tracker for my own job search that uses each model for what it's good at. Jev, a purpose-built classification model, sorts my job-search email (read-only), and Claude runs the search and scores each posting against my rubric. Plain code makes the decisions: it records an email on its own only when the classifier is confident and the employer is named, and everything else goes to a queue for me to review.",
+    stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "Claude", "Jev"],
     screens: [
       {
         src: "/screens/job-funnel/to-apply.png",
