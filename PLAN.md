@@ -331,6 +331,12 @@ Needs index state, keyboard navigation (arrows, Escape), and focus management.
   resume's bold leads; Hudson and Dick's leads are the opening clause of each bullet (the
   resume has no leads for those roles). The rest keeps the site's fuller wording. Plain
   strings are still accepted and render without a lead.
+- ✅ **Job Funnel resume entry — done 2026-12-06.** The Fullstack resume's Job Funnel
+  project now says Jev, a purpose-built classifier, sorts incoming email (it had said a
+  Claude Haiku model). Both site PDFs re-copied from the canonical builds; `resume.ts`
+  unchanged, since it doesn't carry personal projects.
+  The Frontend resume gained a Family Meal project entry (Angular 21 SSR, Supabase, public
+  repo) after Postmarked; it stays at 2 pages.
 
 ### 5. Phase 4 — Server features
 
