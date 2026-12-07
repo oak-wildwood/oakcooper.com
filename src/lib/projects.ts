@@ -249,7 +249,15 @@ export const PROJECTS: Project[] = [
     blurb:
       "A tracker for my own job search. It reads job-search email, read-only, and has a model classify each message. It acts on its own only when it's confident and the employer is named; everything else goes to a queue for me to review.",
     stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "LLM classification"],
-    screens: [],
+    screens: [
+      {
+        src: "/screens/job-funnel/architecture.png",
+        alt: "Architecture diagram. Email and job boards feed two local pipelines, email sync and job search. Jev, a classification model, names the kind of each email; Claude judges each job posting. A plain-code guardrails step records an email only when it's confident and names the employer, re-checks every fit score, and sends everything else to a review queue. Results land in SQLite and show in a local web UI.",
+        caption: "Models suggest, code decides",
+        width: 2600,
+        height: 1280,
+      },
+    ],
   },
   {
     slug: "oakcooper",
