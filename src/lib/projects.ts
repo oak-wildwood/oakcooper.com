@@ -251,6 +251,27 @@ export const PROJECTS: Project[] = [
     stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "LLM classification"],
     screens: [
       {
+        src: "/screens/job-funnel/to-apply.png",
+        alt: "The To Apply page. A list of job postings, each with a letter band and score (A 4.45, B 3.85, C 2.85) and chips for what raised or lowered it. The selected posting shows a table scoring eight dimensions, such as frontend fit, pay and network, with weights and points that add up to the score, and a bar placing it on the A, B, C scale.",
+        caption: "Every posting scored, and the score shows its work",
+        width: 2560,
+        height: 1800,
+      },
+      {
+        src: "/screens/job-funnel/funnel.png",
+        alt: "The Funnel page. 51 applications, 61% heard back. A flow chart runs from Surfaced through Saved, Applied, Acknowledged, Screen and Interview to one offer, with bands peeling off to still open, rejected, withdrew and ghosted.",
+        caption: "Where the search leaks",
+        width: 2560,
+        height: 1800,
+      },
+      {
+        src: "/screens/job-funnel/review-queue.png",
+        alt: "The Review Queue page with six emails waiting. Each card shows the sender, a snippet, the proposed status, the model's confidence, the matched application and why it was held back, such as low confidence, with buttons to confirm, discard or change it.",
+        caption: "Confident mail records itself; the rest waits for me",
+        width: 2560,
+        height: 1800,
+      },
+      {
         src: "/screens/job-funnel/architecture.png",
         alt: "Architecture diagram. Email and job boards feed two local pipelines, email sync and job search. Jev, a classification model, names the kind of each email; Claude judges each job posting. A plain-code guardrails step records an email only when it's confident and names the employer, re-checks every fit score, and sends everything else to a review queue. Results land in SQLite and show in a local web UI.",
         caption: "Models suggest, code decides",
