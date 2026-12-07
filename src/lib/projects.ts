@@ -310,7 +310,36 @@ export const PROJECTS: Project[] = [
     stack: ["Angular", "TypeScript", "Signals", "SSR", "Supabase"],
     repo: "https://github.com/oak-wildwood/family-meal",
     live: "https://family-meal-ten.vercel.app",
-    screens: [],
+    screens: [
+      {
+        src: "/screens/family-meal/recipe.png",
+        alt: "A recipe page on a phone, in dark mode: a photo of linguine with chanterelles, the title Chanterelle Cream Linguine, a one-line description, Pasta and Mushroom tags, prep, cook and total times, servings, and Start cooking and Share buttons.",
+        caption: "The recipe, then straight to cooking",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/screens/family-meal/cook-mode.png",
+        alt: "Cook mode on a phone. Step 2 of 6, Brown in butter, in large type, with an In this step list below it giving the amounts it uses, 2 tablespoons butter and 1 tablespoon olive oil, a link to all ingredients, and big Back and Next buttons.",
+        caption: "One step at a time, with its amounts",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/screens/family-meal/home.png",
+        alt: "The home screen on a phone: a search box for recipes or ingredients, tag filters, and a list of 10 recipes with their tags and total times.",
+        caption: "Search by name or by ingredient",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/screens/family-meal/draft-review.png",
+        alt: "Reviewing an imported recipe as a private draft. A checklist says two ingredients need confirming before it can be published, the description is flagged as copied from the source, and Publish stays disabled until the ingredients are confirmed.",
+        caption: "Imports wait as private drafts until checked",
+        width: 780,
+        height: 1688,
+      },
+    ],
   },
 ];
 
