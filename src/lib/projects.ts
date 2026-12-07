@@ -56,47 +56,6 @@ export type Project = {
 
 export const PROJECTS: Project[] = [
   {
-    slug: "cairn",
-    name: "Cairn",
-    tagline: "IFS Parts Map",
-    tier: "polished",
-    year: "2026",
-    blurb:
-      "A radial map for Internal Family Systems parts work. Self fixed at the center, parts placed around it by role, connected by lines that show how they relate.",
-    stack: ["Svelte", "D3", "TypeScript", "SVG"],
-    repo: "https://github.com/oak-wildwood/cairn",
-    screens: [
-      {
-        src: "/screens/cairn/detail.png",
-        alt: "The radial parts map with a part's detail panel open, showing its role, triggers, fears, and connections to other parts.",
-        caption: "Self at the center, parts placed by role",
-        width: 3518,
-        height: 2382,
-      },
-      {
-        src: "/screens/cairn/add.png",
-        alt: "The 'Add a part' form, with role options — manager, firefighter, exile — and fields for trigger and positive intention.",
-        caption: "Naming a part on your terms",
-        width: 1444,
-        height: 1566,
-      },
-      {
-        src: "/screens/cairn/export.png",
-        alt: "The map mid-export, cycling through each part to build a shareable image.",
-        caption: "Exporting the whole map",
-        width: 2640,
-        height: 1792,
-      },
-      {
-        src: "/screens/cairn/export-pdf.png",
-        alt: "The exported map as a paginated PDF, one part's detail per page.",
-        caption: "One part per page, ready to print",
-        width: 3518,
-        height: 2398,
-      },
-    ],
-  },
-  {
     slug: "flytrap",
     name: "Flytrap",
     tagline: "LLM code review",
@@ -127,6 +86,45 @@ export const PROJECTS: Project[] = [
         caption: "Approves once it's fixed",
         width: 2062,
         height: 888,
+      },
+    ],
+  },
+  {
+    slug: "job-funnel",
+    name: "Job Funnel",
+    tier: "building",
+    year: "2026",
+    blurb:
+      "A tracker for my own job search, with the right model for each job: Claude finds postings and scores them against my rubric, and Jev, a purpose-built classifier, sorts my job-search email. Plain code makes the calls, and anything uncertain waits for my review.",
+    stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "Claude", "Jev"],
+    screens: [
+      {
+        src: "/screens/job-funnel/to-apply.png",
+        alt: "The To Apply page. A list of job postings, each with a letter band and score (A 4.45, B 3.85, C 2.85) and chips for what raised or lowered it. The selected posting shows a table scoring eight dimensions, such as frontend fit, pay and network, with weights and points that add up to the score, and a bar placing it on the A, B, C scale.",
+        caption: "Every posting scored, and the score shows its work",
+        width: 2560,
+        height: 1800,
+      },
+      {
+        src: "/screens/job-funnel/funnel.png",
+        alt: "The Funnel page. 51 applications, 61% heard back. A flow chart runs from Surfaced through Saved, Applied, Acknowledged, Screen and Interview to one offer, with bands peeling off to still open, rejected, withdrew and ghosted.",
+        caption: "Where the search leaks",
+        width: 2560,
+        height: 1800,
+      },
+      {
+        src: "/screens/job-funnel/review-queue.png",
+        alt: "The Review Queue page with six emails waiting. Each card shows the sender, a snippet, the proposed status, the model's confidence, the matched application and why it was held back, such as low confidence, with buttons to confirm, discard or change it.",
+        caption: "Confident mail records itself; the rest waits for me",
+        width: 2560,
+        height: 1800,
+      },
+      {
+        src: "/screens/job-funnel/architecture.png",
+        alt: "Architecture diagram. Email and job boards feed two local pipelines, email sync and job search. Jev, a classification model, names the kind of each email; Claude judges each job posting. A plain-code guardrails step records an email only when it's confident and names the employer, re-checks every fit score, and sends everything else to a review queue. Results land in SQLite and show in a local web UI.",
+        caption: "Models suggest, code decides",
+        width: 2600,
+        height: 1280,
       },
     ],
   },
@@ -209,6 +207,47 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
+    slug: "cairn",
+    name: "Cairn",
+    tagline: "IFS Parts Map",
+    tier: "polished",
+    year: "2026",
+    blurb:
+      "A radial map for Internal Family Systems parts work. Self fixed at the center, parts placed around it by role, connected by lines that show how they relate.",
+    stack: ["Svelte", "D3", "TypeScript", "SVG"],
+    repo: "https://github.com/oak-wildwood/cairn",
+    screens: [
+      {
+        src: "/screens/cairn/detail.png",
+        alt: "The radial parts map with a part's detail panel open, showing its role, triggers, fears, and connections to other parts.",
+        caption: "Self at the center, parts placed by role",
+        width: 3518,
+        height: 2382,
+      },
+      {
+        src: "/screens/cairn/add.png",
+        alt: "The 'Add a part' form, with role options — manager, firefighter, exile — and fields for trigger and positive intention.",
+        caption: "Naming a part on your terms",
+        width: 1444,
+        height: 1566,
+      },
+      {
+        src: "/screens/cairn/export.png",
+        alt: "The map mid-export, cycling through each part to build a shareable image.",
+        caption: "Exporting the whole map",
+        width: 2640,
+        height: 1792,
+      },
+      {
+        src: "/screens/cairn/export-pdf.png",
+        alt: "The exported map as a paginated PDF, one part's detail per page.",
+        caption: "One part per page, ready to print",
+        width: 3518,
+        height: 2398,
+      },
+    ],
+  },
+  {
     slug: "work-search-log",
     name: "Work Search Log",
     tier: "polished",
@@ -242,13 +281,15 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "job-funnel",
-    name: "Job Funnel",
+    slug: "recipe-site",
+    name: "Recipe Site",
     tier: "building",
     year: "2026",
     blurb:
-      "A tracker for my own job search. It reads job-search email, read-only, and has a model classify each message. It acts on its own only when it's confident and the employer is named; everything else goes to a queue for me to review.",
-    stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "LLM classification"],
+      "A place for the recipes that already work, on pages that import cleanly into AnyList. Server-rendered Angular on purpose: eight years of it in production (2014–2022) and nothing public to point at.",
+    stack: ["Angular", "TypeScript", "Signals", "SSR", "Supabase"],
+    repo: "https://github.com/oak-wildwood/family-meal",
+    live: "https://family-meal-ten.vercel.app",
     screens: [],
   },
   {
@@ -269,18 +310,6 @@ export const PROJECTS: Project[] = [
         height: 1978,
       },
     ],
-  },
-  {
-    slug: "recipe-site",
-    name: "Recipe Site",
-    tier: "building",
-    year: "2026",
-    blurb:
-      "A place for the recipes that already work, on pages that import cleanly into AnyList. Server-rendered Angular on purpose: eight years of it in production (2014–2022) and nothing public to point at.",
-    stack: ["Angular", "TypeScript", "Signals", "SSR", "Supabase"],
-    repo: "https://github.com/oak-wildwood/family-meal",
-    live: "https://family-meal-ten.vercel.app",
-    screens: [],
   },
 ];
 
