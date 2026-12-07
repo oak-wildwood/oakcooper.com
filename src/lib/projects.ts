@@ -37,9 +37,9 @@ export type Screen = {
 export type Project = {
   slug: string;
   name: string;
-  /** For names that don't say what the thing is on their own (Cairn) — a
-   * plain-language gloss shown next to the name. Most projects don't need
-   * one. */
+  /** A plain-language gloss shown under the name, so a reader knows what the
+   * thing is before reading the blurb. Every project has one, to keep the
+   * cards consistent. */
   tagline?: string;
   tier: Tier;
   year: string;
@@ -92,6 +92,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "job-funnel",
     name: "Job Funnel",
+    tagline: "Job search tracker",
     tier: "building",
     year: "2026",
     blurb:
@@ -131,6 +132,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "postmarked",
     name: "Postmarked",
+    tagline: "Postcard tracker",
     tier: "polished",
     year: "2025",
     blurb:
@@ -209,7 +211,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "cairn",
     name: "Cairn",
-    tagline: "IFS Parts Map",
+    tagline: "IFS parts map",
     tier: "polished",
     year: "2026",
     blurb:
@@ -250,6 +252,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "work-search-log",
     name: "Work Search Log",
+    tagline: "Unemployment work-search record",
     tier: "polished",
     year: "2026",
     blurb:
@@ -283,7 +286,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "family-meal",
     name: "Family Meal",
-    tagline: "Recipe site",
+    tagline: "Recipe and meal planning site",
     tier: "building",
     year: "2026",
     blurb:
@@ -325,6 +328,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "oakcooper",
     name: "oakcooper.com",
+    tagline: "This portfolio",
     tier: "building",
     year: "2026",
     blurb:
