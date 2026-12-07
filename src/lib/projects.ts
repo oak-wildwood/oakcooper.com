@@ -300,8 +300,9 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "recipe-site",
-    name: "Recipe Site",
+    slug: "family-meal",
+    name: "Family Meal",
+    tagline: "Recipe site",
     tier: "building",
     year: "2026",
     blurb:
