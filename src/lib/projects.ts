@@ -287,7 +287,7 @@ export const PROJECTS: Project[] = [
     tier: "building",
     year: "2026",
     blurb:
-      "A family recipe collection built for cooking from a phone, growing into a meal planner with roles and a shared pantry. Server-rendered Angular on purpose: I shipped it in production from 2014 to 2022 and had nothing public to show for it.",
+      "A family recipe collection built for cooking from a phone, growing into a meal planner with roles and a shared pantry. Modern, server-rendered Angular on purpose: I shipped it from AngularJS through Angular 8+ between 2014 and 2022 and had nothing public to show for it.",
     stack: ["Angular", "TypeScript", "Signals", "SSR", "Supabase"],
     repo: "https://github.com/oak-wildwood/family-meal",
     live: "https://family-meal-ten.vercel.app",
