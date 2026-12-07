@@ -98,6 +98,14 @@ export function ProjectPanel({
                 SOURCE &nbsp;↗
               </a>
             )}
+            {project.live && (
+              <a
+                href={project.live}
+                className="action-label text-paper-faint transition-colors hover:text-paper"
+              >
+                LIVE &nbsp;↗
+              </a>
+            )}
           </div>
         </div>
 
