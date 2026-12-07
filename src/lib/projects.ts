@@ -247,7 +247,7 @@ export const PROJECTS: Project[] = [
     tier: "building",
     year: "2026",
     blurb:
-      "A tracker for my own job search that uses each model for what it's good at. Jev, a purpose-built classification model, sorts my job-search email (read-only), and Claude runs the search and scores each posting against my rubric. Plain code makes the decisions: it records an email on its own only when the classifier is confident and the employer is named, and everything else goes to a queue for me to review.",
+      "A tracker for my own job search, with the right model for each job: Claude finds postings and scores them against my rubric, and Jev, a purpose-built classifier, sorts my job-search email. Plain code makes the calls, and anything uncertain waits for my review.",
     stack: ["Node.js", "TypeScript", "SQLite", "Next 16", "Claude", "Jev"],
     screens: [
       {
