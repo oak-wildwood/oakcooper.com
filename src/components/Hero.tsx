@@ -1,3 +1,4 @@
+import { VISIBLE_PROJECTS } from "@/lib/projects";
 import { PROFILE, RESUMES } from "@/lib/resume";
 
 const FACTS = [
@@ -5,7 +6,11 @@ const FACTS = [
   { k: "Frontend", v: "Vue · Angular · TypeScript" },
   { k: "Backend", v: "Node · NestJS · .NET / C#" },
   { k: "Also known for", v: "AI guardrails · an eye for UX" },
-  { k: "Projects below", v: "5, tiered honestly", gold: true },
+  {
+    k: "Projects below",
+    v: `${VISIBLE_PROJECTS.length}, tiered honestly`,
+    gold: true,
+  },
 ];
 
 export function Hero() {
