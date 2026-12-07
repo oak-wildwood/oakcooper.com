@@ -328,7 +328,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "oakcooper",
     name: "oakcooper.com",
-    tagline: "This portfolio",
+    tagline: "Developer portfolio",
     tier: "building",
     year: "2026",
     blurb:
