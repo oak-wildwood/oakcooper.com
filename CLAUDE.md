@@ -93,7 +93,7 @@ The replacement roster, and the design primitive it implies:
 | Work Search Log — public repo, tests, a11y, genuinely finished | Polished |
 | `oakcooper.com` itself — public repo at launch, the code is the exhibit | In progress |
 | A prototype — none exist yet; tier may be empty at launch | Prototype |
-| Recipe site — in the roster but hidden (`hidden: true` in `projects.ts`) | Planned |
+| Family Meal — recipe site, server-rendered Angular | In progress |
 
 The source of truth is `src/lib/projects.ts`; this table describes it and can drift.
 

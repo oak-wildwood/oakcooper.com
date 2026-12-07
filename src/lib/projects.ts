@@ -37,9 +37,9 @@ export type Screen = {
 export type Project = {
   slug: string;
   name: string;
-  /** For names that don't say what the thing is on their own (Cairn) — a
-   * plain-language gloss shown next to the name. Most projects don't need
-   * one. */
+  /** A plain-language gloss shown under the name, so a reader knows what the
+   * thing is before reading the blurb. Every project has one, to keep the
+   * cards consistent. */
   tagline?: string;
   tier: Tier;
   year: string;
@@ -92,6 +92,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "job-funnel",
     name: "Job Funnel",
+    tagline: "Job search tracker",
     tier: "building",
     year: "2026",
     blurb:
@@ -131,6 +132,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "postmarked",
     name: "Postmarked",
+    tagline: "Postcard tracker",
     tier: "polished",
     year: "2025",
     blurb:
@@ -209,7 +211,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "cairn",
     name: "Cairn",
-    tagline: "IFS Parts Map",
+    tagline: "IFS parts map",
     tier: "polished",
     year: "2026",
     blurb:
@@ -250,6 +252,7 @@ export const PROJECTS: Project[] = [
   {
     slug: "work-search-log",
     name: "Work Search Log",
+    tagline: "Unemployment work-search record",
     tier: "polished",
     year: "2026",
     blurb:
@@ -281,20 +284,51 @@ export const PROJECTS: Project[] = [
     ],
   },
   {
-    slug: "recipe-site",
-    name: "Recipe Site",
+    slug: "family-meal",
+    name: "Family Meal",
+    tagline: "Recipe and meal planning site",
     tier: "building",
     year: "2026",
     blurb:
-      "A place for the recipes that already work, on pages that import cleanly into AnyList. Server-rendered Angular on purpose: eight years of it in production (2014–2022) and nothing public to point at.",
+      "A family recipe collection built for cooking from a phone, growing into a meal planner with roles and a shared pantry. Modern, server-rendered Angular on purpose: I shipped it from AngularJS through Angular 8+ between 2014 and 2022 and had nothing public to show for it.",
     stack: ["Angular", "TypeScript", "Signals", "SSR", "Supabase"],
     repo: "https://github.com/oak-wildwood/family-meal",
     live: "https://family-meal-ten.vercel.app",
-    screens: [],
+    screens: [
+      {
+        src: "/screens/family-meal/recipe.png",
+        alt: "A recipe page on a phone, in dark mode: a photo of linguine with chanterelles, the title Chanterelle Cream Linguine, a one-line description, Pasta and Mushroom tags, prep, cook and total times, servings, and Start cooking and Share buttons.",
+        caption: "The recipe, then straight to cooking",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/screens/family-meal/cook-mode.png",
+        alt: "Cook mode on a phone. Step 2 of 6, Brown in butter, in large type, with an In this step list below it giving the amounts it uses, 2 tablespoons butter and 1 tablespoon olive oil, a link to all ingredients, and big Back and Next buttons.",
+        caption: "One step at a time, with its amounts",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/screens/family-meal/home.png",
+        alt: "The home screen on a phone: a search box for recipes or ingredients, tag filters, and a list of 10 recipes with their tags and total times.",
+        caption: "Search by name or by ingredient",
+        width: 780,
+        height: 1688,
+      },
+      {
+        src: "/screens/family-meal/draft-review.png",
+        alt: "Reviewing an imported recipe as a private draft. A checklist says two ingredients need confirming before it can be published, the description is flagged as copied from the source, and Publish stays disabled until the ingredients are confirmed.",
+        caption: "Imports wait as private drafts until checked",
+        width: 780,
+        height: 1688,
+      },
+    ],
   },
   {
     slug: "oakcooper",
     name: "oakcooper.com",
+    tagline: "Professional portfolio",
     tier: "building",
     year: "2026",
     blurb:

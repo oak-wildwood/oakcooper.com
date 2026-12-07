@@ -255,7 +255,7 @@ Needs index state, keyboard navigation (arrows, Escape), and focus management.
   resume evidence, so don't lean on it here.
 - Postmarked has no screenshots because it is mid-redesign. It slots into the
   **In progress** tier when ready.
-- Recipe Site is **Angular on purpose** — twelve years of production Angular and
+- Family Meal (the recipe site) is **Angular on purpose** — eight years of production Angular (2014–2022, AngularJS through Angular 8+) and
   nothing public to point at. Filling the Prototype tier needs a night of design work.
 - ✅ `public/oak-cooper-resume-2026.pdf` added; the Hero's resume link now has a
   `download` attribute so it saves instead of opening inline in the browser.
