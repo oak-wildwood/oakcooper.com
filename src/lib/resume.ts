@@ -2,7 +2,7 @@
 
 export const PROFILE = {
   name: "Oak Cooper",
-  title: "Senior Fullstack Engineer",
+  title: "Senior Frontend / Fullstack Engineer",
   email: "oak@oakcooper.com",
   linkedin: "https://linkedin.com/in/oakcooper",
   github: "https://github.com/oak-wildwood",
