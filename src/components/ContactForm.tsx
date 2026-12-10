@@ -27,7 +27,7 @@ function ContactFormFields({ onSent }: { onSent: () => void }) {
         <button
           type="button"
           onClick={onSent}
-          className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-xs font-semibold tracking-[0.13em] text-paper transition-colors hover:border-line-600 hover:text-gold"
+          className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-label font-semibold tracking-[0.08em] text-paper transition-colors hover:border-line-600 hover:text-gold"
         >
           SEND ANOTHER MESSAGE
         </button>
@@ -74,7 +74,7 @@ function ContactFormFields({ onSent }: { onSent: () => void }) {
         <button
           type="submit"
           disabled={pending}
-          className="inline-flex h-11.5 items-center bg-gold px-5.5 font-mono text-xs font-semibold tracking-[0.13em] text-ink-800 transition-colors hover:bg-gold-bright disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-11.5 items-center bg-gold px-5.5 font-mono text-label font-semibold tracking-[0.08em] text-ink-800 transition-colors hover:bg-gold-bright disabled:cursor-not-allowed disabled:opacity-60"
         >
           {pending ? "SENDING…" : "SEND MESSAGE"}
         </button>
@@ -83,7 +83,7 @@ function ContactFormFields({ onSent }: { onSent: () => void }) {
           <p
             role="status"
             aria-live="polite"
-            className="font-mono text-[11.5px] tracking-[0.1em] text-paper-dim"
+            className="font-mono text-label tracking-[0.04em] text-paper-dim"
           >
             ERROR — {state.message}
           </p>

@@ -24,7 +24,7 @@ export function Contact() {
               className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
               style={{ boxShadow: "0 0 7px rgba(232,201,140,.8)" }}
             />
-            <span className="font-mono text-[11.5px] font-semibold tracking-[0.18em] text-gold">
+            <span className="font-mono text-label font-semibold tracking-[0.1em] text-gold">
               OPEN TO WORK — FRONTEND &amp; FULLSTACK · REMOTE · FULL-TIME OR
               CONTRACT
             </span>
@@ -58,7 +58,7 @@ export function Contact() {
                 rel={
                   href.startsWith("http") ? "noopener noreferrer" : undefined
                 }
-                className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-xs font-semibold tracking-[0.13em] text-paper transition-colors hover:border-line-600 hover:text-gold"
+                className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-label font-semibold tracking-[0.08em] text-paper transition-colors hover:border-line-600 hover:text-gold"
               >
                 {label}
               </a>
@@ -68,7 +68,7 @@ export function Contact() {
 
         <ContactForm />
 
-        <p className="mt-16 font-mono text-[11px] tracking-[0.12em] text-paper-faint">
+        <p className="mt-16 font-mono text-label tracking-[0.04em] text-paper-faint">
           BUILT WITH NEXT 16 AND REACT SERVER COMPONENTS. SOURCE ON{" "}
           <a
             href="https://github.com/oak-wildwood/oakcooper.com"

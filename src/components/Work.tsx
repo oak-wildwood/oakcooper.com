@@ -22,7 +22,7 @@ export function Work() {
         >
           Things I built and use.
         </h2>
-        <p className="mt-7 max-w-[54ch] font-read text-[18px] font-light leading-relaxed text-paper-mute">
+        <p className="mt-7 max-w-[54ch] reading">
           A few are finished. Some are not. Each one says which, because a
           portfolio that only shows finished work is telling you less than it
           appears to.
