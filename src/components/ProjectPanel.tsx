@@ -12,11 +12,14 @@ import type { Project } from "@/lib/projects";
  * No JavaScript, no scroll listener, no animation library. Height is slightly
  * under the viewport so a sliver of the panel beneath always shows.
  *
- * That pinning is `lg:` and up only. It exists to stage the reveal against the
- * next panel's screenshot, and the screenshot column is itself `hidden` below
- * `lg` — so below that breakpoint there's nothing to reveal, and pinning would
- * only risk clipping a mobile viewport's worth of stacked text inside a fixed
- * 92dvh box. Mobile gets plain document flow instead.
+ * That pinning is `pinned:` only, which starts at `lg`. It exists to stage the
+ * reveal against the next panel's screenshot, and the screenshot column is
+ * itself `hidden` below `lg` — so below that breakpoint there's nothing to
+ * reveal, and pinning would only risk clipping a mobile viewport's worth of
+ * stacked text inside a fixed 92dvh box. Mobile gets plain document flow instead.
+ *
+ * `pinned:` (globals.css) also requires a tall enough window: on a short one
+ * the copy column outgrows the fixed height and its links would be clipped.
  */
 export function ProjectPanel({
   project,
@@ -31,9 +34,9 @@ export function ProjectPanel({
   return (
     <section
       aria-labelledby={`project-${project.slug}`}
-      className="w-full border-t border-line-700 bg-ink-800 lg:sticky lg:top-0 lg:h-panel lg:overflow-hidden"
+      className="w-full border-t border-line-700 bg-ink-800 pinned:sticky pinned:top-0 pinned:h-panel pinned:overflow-hidden"
     >
-      <div className="mx-auto grid max-w-[1600px] grid-cols-12 items-center gap-6 section-x py-12 lg:h-full lg:py-14">
+      <div className="mx-auto grid max-w-[1600px] grid-cols-12 items-center gap-6 section-x py-12 lg:py-14 pinned:h-full">
         <div className="col-span-12 flex flex-col lg:col-span-5">
           <div className="flex items-center justify-between">
             <span className="label">
@@ -82,7 +85,7 @@ export function ProjectPanel({
             ))}
           </ul>
 
-          <div className="mt-9 flex items-center gap-6">
+          <div className="mt-9 flex flex-wrap items-center gap-x-4 gap-y-7 sm:gap-x-6">
             {project.screens.length > 0 ? (
               <ScreenshotViewer project={project} />
             ) : (
@@ -93,7 +96,7 @@ export function ProjectPanel({
             {project.repo && (
               <a
                 href={project.repo}
-                className="action-label text-paper-faint transition-colors hover:text-paper"
+                className="action-label hit-area whitespace-nowrap text-paper-faint transition-colors hover:text-paper"
               >
                 SOURCE &nbsp;↗
               </a>
@@ -101,7 +104,7 @@ export function ProjectPanel({
             {project.live && (
               <a
                 href={project.live}
-                className="action-label text-paper-faint transition-colors hover:text-paper"
+                className="action-label hit-area whitespace-nowrap text-paper-faint transition-colors hover:text-paper"
               >
                 LIVE &nbsp;↗
               </a>

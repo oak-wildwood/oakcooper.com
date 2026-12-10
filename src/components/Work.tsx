@@ -1,3 +1,4 @@
+import { PanelStack } from "./PanelStack";
 import { ProjectPanel } from "./ProjectPanel";
 import { VISIBLE_PROJECTS } from "@/lib/projects";
 
@@ -5,7 +6,7 @@ import { VISIBLE_PROJECTS } from "@/lib/projects";
  * The stack lives inside this wrapper on purpose.
  *
  * A sticky element only sticks while its containing block is in view, so putting
- * the panels in their own <div> scopes the effect: the last panel releases when
+ * the panels in their own wrapper scopes the effect: the last panel releases when
  * this section ends, and the sections below scroll normally instead of being
  * covered by pinned panels.
  */
@@ -28,11 +29,11 @@ export function Work() {
         </p>
       </div>
 
-      <div>
+      <PanelStack>
         {VISIBLE_PROJECTS.map((project, i) => (
           <ProjectPanel key={project.slug} project={project} index={i} />
         ))}
-      </div>
+      </PanelStack>
     </section>
   );
 }

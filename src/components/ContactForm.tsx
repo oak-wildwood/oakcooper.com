@@ -6,7 +6,7 @@ import { sendContactMessage, type ContactFormState } from "@/lib/actions";
 const initialState: ContactFormState = { status: "idle", message: "" };
 
 const fieldClass =
-  "w-full border border-line-700 bg-transparent px-4 py-3 font-mono text-sm text-paper outline-none transition-colors placeholder:text-paper-ghost focus:border-gold";
+  "w-full border border-line-500 bg-transparent px-4 py-3 font-mono text-sm text-paper outline-none transition-colors placeholder:text-paper-ghost focus:border-gold";
 
 function ContactFormFields({ onSent }: { onSent: () => void }) {
   const [state, formAction, pending] = useActionState(

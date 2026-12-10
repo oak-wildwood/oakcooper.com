@@ -79,13 +79,13 @@ export function Experience() {
             <p className="max-w-[48ch] font-read text-base font-light leading-relaxed text-paper-faint">
               {EARLIER}
             </p>
-            <div className="flex shrink-0 flex-wrap gap-x-6 gap-y-3">
+            <div className="flex flex-wrap gap-x-6 gap-y-7">
               {RESUMES.map(({ href, label, download }) => (
                 <a
                   key={href}
                   href={href}
                   download={download}
-                  className="border-b border-gold pb-1 font-mono text-xs font-semibold tracking-[0.16em] text-gold"
+                  className="hit-area whitespace-nowrap border-b border-gold pb-1 font-mono text-xs font-semibold tracking-[0.16em] text-gold"
                 >
                   {label} &nbsp;↓
                 </a>
