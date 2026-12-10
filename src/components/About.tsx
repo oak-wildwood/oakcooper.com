@@ -16,7 +16,7 @@ export function About() {
             for knowing which is which.
           </p>
 
-          <p className="mt-6.5 max-w-[64ch] font-read text-[17px] font-light leading-[1.7] text-paper-mute">
+          <p className="mt-6.5 max-w-[64ch] reading">
             These days an agent does a lot of the typing. I decide
             what&rsquo;s worth building, brief it, and prove the result did what
             I asked. I led Claude Code adoption on my team at ACV and wrote the
@@ -24,7 +24,7 @@ export function About() {
             consistency.
           </p>
 
-          <p className="mt-5 max-w-[64ch] font-read text-[17px] font-light leading-[1.7] text-paper-mute">
+          <p className="mt-5 max-w-[64ch] reading">
             I work on both sides of the API. Most of the last four years went
             into one Vue app and the NestJS services behind it: building
             features from the UI through GraphQL to the domain services,
@@ -33,7 +33,7 @@ export function About() {
             the deployment and observability underneath all of it.
           </p>
 
-          <p className="mt-5 max-w-[64ch] font-read text-[17px] font-light leading-[1.7] text-paper-mute">
+          <p className="mt-5 max-w-[64ch] reading">
             Before that came over a decade of .NET — ASP.NET, C#, SQL Server —
             and then Angular, which is why I have opinions about the API a
             component has to consume and the component an API has to serve.

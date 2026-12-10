@@ -49,7 +49,7 @@ export function TestimonialCarousel({
           <blockquote className="font-read text-[clamp(1.15rem,2vw,1.5rem)] font-light leading-[1.5] text-paper">
             &ldquo;{testimonial.quote}&rdquo;
           </blockquote>
-          <figcaption className="mt-6 font-mono text-[11.5px] tracking-[0.1em] text-paper-faint">
+          <figcaption className="mt-6 font-mono text-label tracking-[0.04em] text-paper-faint">
             <span className="font-semibold text-gold">
               {testimonial.name.toUpperCase()}
             </span>

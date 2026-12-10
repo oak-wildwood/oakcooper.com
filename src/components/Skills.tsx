@@ -39,7 +39,7 @@ export function Skills() {
             04 &nbsp;/&nbsp; SKILLS
           </h2>
           <div className="mt-5 h-0.5 w-11 bg-gold" />
-          <p className="mt-5.5 max-w-[26ch] font-read text-[17px] font-light leading-relaxed text-paper-mute">
+          <p className="mt-5.5 max-w-[26ch] reading">
             Grouped by how much I would want to be judged on them. Same honesty
             as the projects.
           </p>
@@ -52,12 +52,12 @@ export function Skills() {
               <div key={band.label}>
                 <div className="flex items-center gap-3.5">
                   <span
-                    className={`font-mono text-[11.5px] font-semibold tracking-[0.22em] ${tone.label}`}
+                    className={`font-mono text-label font-semibold tracking-[0.14em] ${tone.label}`}
                   >
                     {band.label.toUpperCase()}
                   </span>
                   {band.note && (
-                    <span className="font-mono text-[11px] tracking-[0.12em] text-paper-faint">
+                    <span className="font-mono text-label tracking-[0.04em] text-paper-faint">
                       {band.note.toUpperCase()}
                     </span>
                   )}
@@ -68,7 +68,7 @@ export function Skills() {
                   {band.items.map((item) => (
                     <li
                       key={item}
-                      className={`px-3.5 py-1.5 font-mono text-[11.5px] font-semibold tracking-[0.1em] ${tone.tag}`}
+                      className={`px-3.5 py-1.5 font-mono text-label font-semibold tracking-[0.04em] ${tone.tag}`}
                     >
                       {item.toUpperCase()}
                     </li>
@@ -76,9 +76,7 @@ export function Skills() {
                 </ul>
 
                 {band.caption && (
-                  <p className="mt-4 max-w-[62ch] font-read text-base font-light leading-relaxed text-paper-mute">
-                    {band.caption}
-                  </p>
+                  <p className="mt-4 max-w-[62ch] reading">{band.caption}</p>
                 )}
               </div>
             );

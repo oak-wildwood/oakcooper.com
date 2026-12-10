@@ -56,7 +56,7 @@ export function Hero() {
             style={{ boxShadow: "0 0 10px rgba(232,201,140,.5)" }}
           />
 
-          <p className="mt-8.5 max-w-[48ch] font-read text-[19px] font-light leading-[1.65] text-paper-dim">
+          <p className="mt-8.5 max-w-[48ch] font-read text-[19px] leading-[1.65] text-paper-dim">
             {PROFILE.claim}
           </p>
 
@@ -69,7 +69,7 @@ export function Hero() {
           <div className="mt-11 flex flex-wrap gap-2.5">
             <a
               href="#work"
-              className="inline-flex h-11.5 items-center bg-gold px-5.5 font-mono text-xs font-semibold tracking-[0.13em] text-ink-800 transition-colors hover:bg-gold-bright"
+              className="inline-flex h-11.5 items-center bg-gold px-5.5 font-mono text-label font-semibold tracking-[0.08em] text-ink-800 transition-colors hover:bg-gold-bright"
             >
               VIEW WORK
             </a>
@@ -82,7 +82,7 @@ export function Hero() {
                 href={href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-xs font-semibold tracking-[0.13em] text-paper transition-colors hover:border-line-600 hover:text-gold"
+                className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-label font-semibold tracking-[0.08em] text-paper transition-colors hover:border-line-600 hover:text-gold"
               >
                 {label}
               </a>
@@ -97,7 +97,7 @@ export function Hero() {
                 key={href}
                 href={href}
                 download={download}
-                className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-xs font-semibold tracking-[0.13em] text-paper transition-colors hover:border-line-600 hover:text-gold"
+                className="inline-flex h-11.5 items-center border border-line-700 px-5.5 font-mono text-label font-semibold tracking-[0.08em] text-paper transition-colors hover:border-line-600 hover:text-gold"
               >
                 {label} ↓
               </a>
@@ -112,11 +112,11 @@ export function Hero() {
                 key={k}
                 className="flex items-baseline justify-between border-b border-line-800 py-4.5"
               >
-                <dt className="font-mono text-[11.5px] tracking-[0.15em] text-paper-faint">
+                <dt className="font-mono text-label tracking-[0.1em] text-paper-faint">
                   {k.toUpperCase()}
                 </dt>
                 <dd
-                  className={`text-right text-[15px] ${gold ? "text-gold" : "text-paper"}`}
+                  className={`text-right text-base ${gold ? "text-gold" : "text-paper"}`}
                 >
                   {v}
                   {meta && <span className="text-paper-faint"> {meta}</span>}
