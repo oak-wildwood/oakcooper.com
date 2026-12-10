@@ -21,12 +21,13 @@
   --color-line-800: #23283a;
   --color-line-700: #333a52;
   --color-line-600: #4a5170;
+  --color-line-500: #626a8c; /* controls: 3:1 or better on every ground */
 
   /* Text. */
   --color-paper: #f1eee7; /* primary */
   --color-paper-dim: #c2c6d8; /* secondary */
   --color-paper-mute: #9096a8; /* body copy */
-  --color-paper-faint: #6e7387; /* labels, metadata */
+  --color-paper-faint: #7f849a; /* labels, metadata: 4.5:1 or better */
   --color-paper-ghost: #4a5170; /* disabled, empty states */
 
   /* The one accent. */
@@ -44,6 +45,10 @@
      shows — the cue that the stack keeps going. */
   --spacing-panel: 92dvh;
 }
+
+/* Room to pin the project stack: wide enough for the screenshot column, tall
+   enough that the longest panel's copy fits inside one `panel`. */
+@custom-variant pinned (@media (min-width: 64rem) and (min-height: 760px));
 
 html {
   background: var(--color-ink-800);
@@ -99,4 +104,16 @@ body {
   line-height: 1rem;
   font-weight: 600;
   letter-spacing: 0.16em;
+}
+
+/* Grows a small text control's clickable area to about 44px without moving
+   anything around it. */
+@utility hit-area {
+  position: relative;
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: -0.875rem -0.5rem;
+  }
 }

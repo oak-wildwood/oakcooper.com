@@ -1,5 +1,5 @@
 "use client";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useCollapsedPastHero } from "@/hooks/useCollapsedPastHero";
 import { useEscapeToClose } from "@/hooks/useEscapeToClose";
@@ -35,6 +35,7 @@ export function Menu() {
   const collapsed = useCollapsedPastHero("top");
   const activeSection = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
 
   // Below `lg` there's no room for the full link row, so it collapses into a
   // toggle. Locking scroll while it's open keeps the page from moving behind
@@ -47,7 +48,11 @@ export function Menu() {
     };
   }, [open]);
 
-  useEscapeToClose(open, () => setOpen(false));
+  // The closed menu is inert, so focus has to leave it before it closes.
+  useEscapeToClose(open, () => {
+    toggleRef.current?.focus();
+    setOpen(false);
+  });
 
   // Computed once and rendered into both the desktop row and the mobile
   // list below, rather than re-deriving `isActive` in each.
@@ -66,7 +71,7 @@ export function Menu() {
       <div className="mx-auto flex max-w-[1600px] items-center justify-between section-x">
         <a
           href="#top"
-          className="label text-paper hover:text-gold"
+          className="label hit-area text-paper hover:text-gold"
           onClick={() => setOpen(false)}
         >
           OAK COOPER
@@ -87,6 +92,7 @@ export function Menu() {
         </nav>
 
         <button
+          ref={toggleRef}
           type="button"
           onClick={() => setOpen((v) => !v)}
           aria-expanded={open}
@@ -115,6 +121,7 @@ export function Menu() {
       <nav
         id="mobile-menu"
         aria-label="Section"
+        inert={!open}
         className={`grid transition-[grid-template-rows] duration-300 ease-out lg:hidden ${
           open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
         }`}

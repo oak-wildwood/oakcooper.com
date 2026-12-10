@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import {
   useEffect,
   useId,
@@ -24,6 +25,10 @@ import { ScreenshotFrame } from "./ScreenshotFrame";
  * instance is independent, so the text trigger and the image trigger for the
  * same project are two separate, self-contained mounts rather than one
  * shared piece of state.
+ *
+ * The overlay is portalled to <body>. Each project panel is `sticky`, which
+ * makes it a stacking context, so an overlay rendered inside one is trapped
+ * there whatever its z-index: the next panel and the site header paint over it.
  */
 export function ScreenshotViewer({
   project,
@@ -138,7 +143,8 @@ export function ScreenshotViewer({
       }
     : {
         label: undefined,
-        className: "action-label border-b border-gold pb-1 text-gold",
+        className:
+          "action-label hit-area whitespace-nowrap border-b border-gold pb-1 text-gold",
         content: <>VIEW SCREENS &nbsp;→</>,
       };
 
@@ -158,104 +164,106 @@ export function ScreenshotViewer({
         {trigger.content}
       </button>
 
-      {isOpen && (
-        <div
-          className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-ink-900/90 p-4 sm:p-8"
-          onClick={() => setIsOpen(false)}
-        >
+      {isOpen &&
+        createPortal(
           <div
-            ref={dialogRef}
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby={titleId}
-            tabIndex={-1}
-            onKeyDown={onKeyDown}
-            onClick={(event) => event.stopPropagation()}
-            className="relative flex w-full max-w-6xl flex-col border border-line-700 bg-ink-800 p-4 sm:p-6"
+            className="fixed inset-0 z-[100] flex overflow-y-auto bg-ink-900/90 p-4 sm:p-8"
+            onClick={() => setIsOpen(false)}
           >
-            <div className="flex items-center justify-between gap-3">
-              <h2 id={titleId} className="label">
-                {name.toUpperCase()} &nbsp;/&nbsp; SCREENS
-              </h2>
-              <button
-                type="button"
-                onClick={() => setIsOpen(false)}
-                aria-label="Close screenshot viewer"
-                className="action-label shrink-0 whitespace-nowrap text-paper-faint transition-colors hover:text-paper"
-              >
-                CLOSE ✕
-              </button>
-            </div>
+            <div
+              ref={dialogRef}
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby={titleId}
+              tabIndex={-1}
+              onKeyDown={onKeyDown}
+              onClick={(event) => event.stopPropagation()}
+              className="relative m-auto flex w-full max-w-6xl flex-col border border-line-700 bg-ink-800 p-4 sm:p-6"
+            >
+              <div className="flex items-center justify-between gap-3">
+                <h2 id={titleId} className="label">
+                  {name.toUpperCase()} &nbsp;/&nbsp; SCREENS
+                </h2>
+                <button
+                  type="button"
+                  onClick={() => setIsOpen(false)}
+                  aria-label="Close screenshot viewer"
+                  className="action-label hit-area shrink-0 whitespace-nowrap text-paper-faint transition-colors hover:text-paper"
+                >
+                  CLOSE ✕
+                </button>
+              </div>
 
-            {showDeviceToggle && (
-              <div
-                role="group"
-                aria-label="Screenshot device"
-                className="mt-3 flex items-center gap-4 sm:mt-4"
-              >
-                <DeviceButton
-                  label="MOBILE"
-                  active={device === "mobile"}
-                  onClick={() => selectDevice("mobile")}
+              {showDeviceToggle && (
+                <div
+                  role="group"
+                  aria-label="Screenshot device"
+                  className="mt-3 flex items-center gap-4 sm:mt-4"
+                >
+                  <DeviceButton
+                    label="MOBILE"
+                    active={device === "mobile"}
+                    onClick={() => selectDevice("mobile")}
+                  />
+                  <DeviceButton
+                    label="DESKTOP"
+                    active={device === "desktop"}
+                    onClick={() => selectDevice("desktop")}
+                  />
+                </div>
+              )}
+
+              <div className="mt-4 flex items-center gap-1.5 sm:mt-6 sm:gap-4">
+                <NavButton
+                  onClick={goPrev}
+                  disabled={visibleScreens.length < 2}
+                  label="Previous screenshot"
+                  glyph="←"
                 />
-                <DeviceButton
-                  label="DESKTOP"
-                  active={device === "desktop"}
-                  onClick={() => selectDevice("desktop")}
+
+                <ScreenshotFrame size="overlay" className="relative flex-1">
+                  {!isLoaded && (
+                    <div className="absolute inset-0 animate-pulse bg-ink-700" />
+                  )}
+                  <Image
+                    key={screen.src}
+                    src={screen.src}
+                    alt={screen.alt}
+                    width={screen.width}
+                    height={screen.height}
+                    onLoad={() =>
+                      setLoadedSrcs((prev) =>
+                        prev.has(screen.src)
+                          ? prev
+                          : new Set(prev).add(screen.src),
+                      )
+                    }
+                    className={`max-h-[60vh] max-w-full object-contain transition-opacity duration-300 sm:max-h-full ${
+                      isLoaded ? "opacity-100" : "opacity-0"
+                    }`}
+                  />
+                </ScreenshotFrame>
+
+                <NavButton
+                  onClick={goNext}
+                  disabled={visibleScreens.length < 2}
+                  label="Next screenshot"
+                  glyph="→"
                 />
               </div>
-            )}
 
-            <div className="mt-4 flex items-center gap-1.5 sm:mt-6 sm:gap-4">
-              <NavButton
-                onClick={goPrev}
-                disabled={visibleScreens.length < 2}
-                label="Previous screenshot"
-                glyph="←"
-              />
-
-              <ScreenshotFrame size="overlay" className="relative flex-1">
-                {!isLoaded && (
-                  <div className="absolute inset-0 animate-pulse bg-ink-700" />
-                )}
-                <Image
-                  key={screen.src}
-                  src={screen.src}
-                  alt={screen.alt}
-                  width={screen.width}
-                  height={screen.height}
-                  onLoad={() =>
-                    setLoadedSrcs((prev) =>
-                      prev.has(screen.src)
-                        ? prev
-                        : new Set(prev).add(screen.src),
-                    )
-                  }
-                  className={`max-h-full max-w-full object-contain transition-opacity duration-300 ${
-                    isLoaded ? "opacity-100" : "opacity-0"
-                  }`}
-                />
-              </ScreenshotFrame>
-
-              <NavButton
-                onClick={goNext}
-                disabled={visibleScreens.length < 2}
-                label="Next screenshot"
-                glyph="→"
-              />
+              <div className="mt-4 flex items-start justify-between gap-3">
+                <span className="label tracking-[0.18em]">
+                  {screen.caption.toUpperCase()}
+                </span>
+                <span className="label shrink-0 whitespace-nowrap text-[11px] tracking-[0.12em]">
+                  {index + 1} / {visibleScreens.length}
+                </span>
+              </div>
             </div>
-
-            <div className="mt-4 flex items-start justify-between gap-3">
-              <span className="label tracking-[0.18em]">
-                {screen.caption.toUpperCase()}
-              </span>
-              <span className="label shrink-0 whitespace-nowrap text-[11px] tracking-[0.12em]">
-                {index + 1} / {visibleScreens.length}
-              </span>
-            </div>
-          </div>
-        </div>
-      )}
+          </div>,
+          document.body,
+        )}
     </>
   );
 }
@@ -274,7 +282,7 @@ function DeviceButton({
       type="button"
       onClick={onClick}
       aria-pressed={active}
-      className={`action-label border-b pb-1 transition-colors ${
+      className={`action-label hit-area border-b pb-1 transition-colors ${
         active
           ? "border-gold text-gold"
           : "border-transparent text-paper-faint hover:text-paper-dim"

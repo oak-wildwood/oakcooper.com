@@ -38,6 +38,12 @@ describe("ScreenshotViewer", () => {
     expect(screen.getByText("1 / 3")).toBeInTheDocument();
   });
 
+  it("renders the overlay outside the panel that opened it", () => {
+    const { container } = render(<ScreenshotViewer project={project} />);
+    openViewer();
+    expect(container).not.toContainElement(screen.getByRole("dialog"));
+  });
+
   it("moves to the next and previous screen with arrow keys, wrapping around", () => {
     render(<ScreenshotViewer project={project} />);
     openViewer();
@@ -64,12 +70,12 @@ describe("ScreenshotViewer", () => {
   });
 
   it("closes on backdrop click and reopens fresh on the first screen", () => {
-    const { container } = render(<ScreenshotViewer project={project} />);
+    render(<ScreenshotViewer project={project} />);
     openViewer();
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "ArrowRight" });
     expect(screen.getByText("2 / 3")).toBeInTheDocument();
 
-    const backdrop = container.querySelector(".fixed.inset-0");
+    const backdrop = document.querySelector(".fixed.inset-0");
     expect(backdrop).not.toBeNull();
     fireEvent.click(backdrop as Element);
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();

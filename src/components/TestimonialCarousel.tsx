@@ -57,7 +57,7 @@ export function TestimonialCarousel({
             {testimonial.title.toUpperCase()}
             {testimonial.company && ` · ${testimonial.company.toUpperCase()}`}
             {testimonial.relationship && (
-              <span className="mt-1 block text-paper-ghost">
+              <span className="mt-1 block text-paper-mute">
                 {testimonial.relationship}
               </span>
             )}
@@ -76,32 +76,31 @@ export function TestimonialCarousel({
         <div
           role="group"
           aria-label="Choose a recommendation"
-          className="mt-8 flex items-center gap-2.5 pl-[calc(2.75rem+0.75rem)] sm:pl-[calc(2.75rem+1.5rem)]"
+          className="mt-2.5 flex items-center gap-2.5 pl-[calc(2.75rem+0.75rem)] sm:pl-[calc(2.75rem+1.5rem)]"
         >
-          {testimonials.map((t, i) =>
-            i === index ? (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Show recommendation from ${t.name}`}
-                aria-current
-                className="h-[3px] w-6 shrink-0"
-                style={{
-                  background: "var(--color-gold)",
-                  boxShadow: "0 0 7px rgba(232,201,140,.65)",
-                }}
-              />
-            ) : (
-              <button
-                key={t.id}
-                type="button"
-                onClick={() => setIndex(i)}
-                aria-label={`Show recommendation from ${t.name}`}
-                className="h-0 w-6 shrink-0 border-t-[1.5px] border-dashed border-line-700 transition-colors hover:border-line-600"
-              />
-            ),
-          )}
+          {/* The button is the tap target; the thin rule inside is the mark. */}
+          {testimonials.map((t, i) => (
+            <button
+              key={t.id}
+              type="button"
+              onClick={() => setIndex(i)}
+              aria-label={`Show recommendation from ${t.name}`}
+              aria-current={i === index || undefined}
+              className="group flex h-11 w-6 shrink-0 cursor-pointer items-center"
+            >
+              {i === index ? (
+                <span
+                  className="h-[3px] w-full"
+                  style={{
+                    background: "var(--color-gold)",
+                    boxShadow: "0 0 7px rgba(232,201,140,.65)",
+                  }}
+                />
+              ) : (
+                <span className="w-full border-t-[1.5px] border-dashed border-line-500 transition-colors group-hover:border-paper-faint" />
+              )}
+            </button>
+          ))}
         </div>
       )}
     </div>
