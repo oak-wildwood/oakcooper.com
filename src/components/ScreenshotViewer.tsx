@@ -253,10 +253,10 @@ export function ScreenshotViewer({
               </div>
 
               <div className="mt-4 flex items-start justify-between gap-3">
-                <span className="label tracking-[0.18em]">
+                <span className="label tracking-[0.1em]">
                   {screen.caption.toUpperCase()}
                 </span>
-                <span className="label shrink-0 whitespace-nowrap text-[11px] tracking-[0.12em]">
+                <span className="label shrink-0 whitespace-nowrap tracking-[0.04em]">
                   {index + 1} / {visibleScreens.length}
                 </span>
               </div>

@@ -43,14 +43,14 @@ export function TierMeter({
           )}
         </div>
         <span
-          className="font-mono text-[11.5px] font-semibold tracking-[0.22em]"
+          className="font-mono text-label font-semibold tracking-[0.14em]"
           style={{ color: lit ? "var(--color-gold)" : "var(--color-gold-dim)" }}
         >
           {label.toUpperCase()}
         </span>
       </div>
       {!small && (
-        <span className="mt-2.5 block font-mono text-[11.5px] text-paper-faint">
+        <span className="mt-2.5 block font-mono text-label text-paper-faint">
           {note}
         </span>
       )}

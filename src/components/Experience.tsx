@@ -12,7 +12,7 @@ export function Experience() {
           <h2 id="experience-heading" className="label">
             03 &nbsp;/&nbsp; EXPERIENCE
           </h2>
-          <p className="mt-5 max-w-[24ch] font-read text-[16px] font-light leading-relaxed text-paper-faint">
+          <p className="mt-5 max-w-[24ch] reading">
             Twenty-five years. The last nine below; the rest on the resume.
           </p>
         </div>
@@ -29,13 +29,13 @@ export function Experience() {
             >
               <div className="col-span-12 sm:col-span-3">
                 <span
-                  className={`font-mono text-[11.5px] tracking-[0.13em] ${
+                  className={`font-mono text-label tracking-[0.08em] ${
                     i === 0 ? "text-gold" : "text-paper-mute"
                   }`}
                 >
                   {role.start} — {role.end}
                 </span>
-                <p className="mt-2 font-mono text-[11px] tracking-[0.1em] text-paper-faint">
+                <p className="mt-2 font-mono text-label tracking-[0.04em] text-paper-faint">
                   {role.place.toUpperCase()}
                 </p>
               </div>
@@ -45,7 +45,7 @@ export function Experience() {
                   {role.title}
                 </h3>
                 <p
-                  className={`mt-2 font-mono text-xs tracking-[0.13em] ${
+                  className={`mt-2 font-mono text-label tracking-[0.08em] ${
                     i === 0 ? "text-gold-dim" : "text-paper-faint"
                   }`}
                 >
@@ -56,14 +56,14 @@ export function Experience() {
                     typeof b === "string" ? (
                       <li
                         key={b}
-                        className="text-base leading-relaxed text-paper-mute"
+                        className="text-[17px] leading-relaxed text-paper-mute"
                       >
                         {b}
                       </li>
                     ) : (
                       <li
                         key={b.lead}
-                        className="text-base leading-relaxed text-paper-mute"
+                        className="text-[17px] leading-relaxed text-paper-mute"
                       >
                         <span className="font-medium text-paper">{b.lead}</span>
                         {b.text}
@@ -76,16 +76,14 @@ export function Experience() {
           ))}
 
           <div className="flex flex-wrap items-center justify-between gap-6 border-t border-line-800 pt-6.5">
-            <p className="max-w-[48ch] font-read text-base font-light leading-relaxed text-paper-faint">
-              {EARLIER}
-            </p>
+            <p className="max-w-[48ch] reading">{EARLIER}</p>
             <div className="flex flex-wrap gap-x-6 gap-y-7">
               {RESUMES.map(({ href, label, download }) => (
                 <a
                   key={href}
                   href={href}
                   download={download}
-                  className="hit-area whitespace-nowrap border-b border-gold pb-1 font-mono text-xs font-semibold tracking-[0.16em] text-gold"
+                  className="hit-area whitespace-nowrap border-b border-gold pb-1 font-mono text-label font-semibold tracking-[0.1em] text-gold"
                 >
                   {label} &nbsp;↓
                 </a>
