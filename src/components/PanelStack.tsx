@@ -19,14 +19,19 @@ export function PanelStack({ children }: { children: ReactNode }) {
     // focus events here too, and it isn't part of the stack.
     if (!stack?.contains(target) || !target.matches(":focus-visible")) return;
 
+    // Unpinned panels are in normal flow, where the browser's own scroll is
+    // right. Reading the style keeps the `pinned:` breakpoint in one place.
+    const panel = [...stack.children].find((child) => child.contains(target));
+    if (!panel || getComputedStyle(panel).position !== "sticky") return;
+
     // Wait out the browser's own scroll-into-view so this one wins.
     requestAnimationFrame(() => {
       if (document.activeElement !== target || !isCovered(target)) return;
 
       let top = stack.getBoundingClientRect().top + window.scrollY;
-      for (const panel of stack.children) {
-        if (panel.contains(target)) break;
-        top += panel.getBoundingClientRect().height;
+      for (const child of stack.children) {
+        if (child === panel) break;
+        top += child.getBoundingClientRect().height;
       }
       window.scrollTo({ top });
     });

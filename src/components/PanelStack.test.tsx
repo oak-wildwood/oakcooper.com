@@ -30,7 +30,7 @@ describe("PanelStack", () => {
         <section>
           <a href="#one">One</a>
         </section>
-        <section>
+        <section data-testid="second" style={{ position: "sticky" }}>
           <a href="#two">Two</a>
         </section>
         <section data-testid="last">
@@ -54,6 +54,14 @@ describe("PanelStack", () => {
     topmost = screen.getByTestId("last");
     act(() => screen.getByRole("link", { name: "Two" }).focus());
     expect(scrollTo).toHaveBeenCalledWith({ top: PANEL_HEIGHT });
+  });
+
+  it("does nothing when panels aren't pinned, even if the header covers the link", () => {
+    screen.getByTestId("second").style.position = "static";
+    topmost = document.body.appendChild(document.createElement("header"));
+    act(() => screen.getByRole("link", { name: "Two" }).focus());
+    expect(scrollTo).not.toHaveBeenCalled();
+    topmost.remove();
   });
 
   it("leaves the scroll position alone when the link is visible", () => {

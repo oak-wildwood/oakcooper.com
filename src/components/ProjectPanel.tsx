@@ -16,8 +16,7 @@ import type { Project } from "@/lib/projects";
  * reveal against the next panel's screenshot, and the screenshot column is
  * itself `hidden` below `lg` — so below that breakpoint there's nothing to
  * reveal, and pinning would only risk clipping a mobile viewport's worth of
- * stacked text inside a fixed
- * 92dvh box. Mobile gets plain document flow instead.
+ * stacked text inside a fixed 92dvh box. Mobile gets plain document flow instead.
  *
  * `pinned:` (globals.css) also requires a tall enough window: on a short one
  * the copy column outgrows the fixed height and its links would be clipped.
