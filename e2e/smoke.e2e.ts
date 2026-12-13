@@ -15,6 +15,8 @@ test("home page renders without errors", async ({ page }) => {
   await expect(page.locator("main")).toBeVisible();
   // Scroll to the bottom so the client islands further down mount too.
   await page.locator("#contact").scrollIntoViewIfNeeded();
+  // Give those islands time to hydrate and throw before checking for errors.
+  await page.waitForLoadState("networkidle");
 
   expect(errors).toEqual([]);
 });
