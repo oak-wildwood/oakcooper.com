@@ -4,14 +4,22 @@ import { computeActiveSection } from "./useActiveSection";
 describe("computeActiveSection", () => {
   it("returns null when there are no sections", () => {
     expect(
-      computeActiveSection([], { scrollY: 0, viewportHeight: 1000, documentHeight: 1000 }),
+      computeActiveSection([], {
+        scrollY: 0,
+        viewportHeight: 1000,
+        documentHeight: 1000,
+      }),
     ).toBeNull();
   });
 
   it("returns null above the first section", () => {
     const sections = [{ id: "about", top: 500, bottom: 1000 }];
     expect(
-      computeActiveSection(sections, { scrollY: 0, viewportHeight: 1000, documentHeight: 2000 }),
+      computeActiveSection(sections, {
+        scrollY: 0,
+        viewportHeight: 1000,
+        documentHeight: 2000,
+      }),
     ).toBeNull();
   });
 

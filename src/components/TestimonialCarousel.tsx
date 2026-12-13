@@ -20,7 +20,9 @@ export function TestimonialCarousel({
   const canCycle = testimonials.length > 1;
 
   function goPrev() {
-    setIndex((current) => (current - 1 + testimonials.length) % testimonials.length);
+    setIndex(
+      (current) => (current - 1 + testimonials.length) % testimonials.length,
+    );
   }
 
   function goNext() {
