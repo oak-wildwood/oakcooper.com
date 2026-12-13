@@ -11,9 +11,27 @@ const project: Project = {
   blurb: "A fixture used only in tests.",
   stack: ["Test"],
   screens: [
-    { src: "/screens/fixture-1.png", alt: "First screen", caption: "First screen", width: 800, height: 600 },
-    { src: "/screens/fixture-2.png", alt: "Second screen", caption: "Second screen", width: 800, height: 600 },
-    { src: "/screens/fixture-3.png", alt: "Third screen", caption: "Third screen", width: 800, height: 600 },
+    {
+      src: "/screens/fixture-1.png",
+      alt: "First screen",
+      caption: "First screen",
+      width: 800,
+      height: 600,
+    },
+    {
+      src: "/screens/fixture-2.png",
+      alt: "Second screen",
+      caption: "Second screen",
+      width: 800,
+      height: 600,
+    },
+    {
+      src: "/screens/fixture-3.png",
+      alt: "Third screen",
+      caption: "Third screen",
+      width: 800,
+      height: 600,
+    },
   ],
 };
 
@@ -93,9 +111,28 @@ const responsiveProject: Project = {
   blurb: "A fixture with both mobile and desktop screens.",
   stack: ["Test"],
   screens: [
-    { src: "/screens/mobile-1.png", alt: "Mobile home", caption: "Mobile home", width: 400, height: 800 },
-    { src: "/screens/mobile-2.png", alt: "Mobile detail", caption: "Mobile detail", width: 400, height: 800 },
-    { src: "/screens/desktop-1.png", alt: "Desktop home", caption: "Desktop home", width: 1600, height: 900, device: "desktop" },
+    {
+      src: "/screens/mobile-1.png",
+      alt: "Mobile home",
+      caption: "Mobile home",
+      width: 400,
+      height: 800,
+    },
+    {
+      src: "/screens/mobile-2.png",
+      alt: "Mobile detail",
+      caption: "Mobile detail",
+      width: 400,
+      height: 800,
+    },
+    {
+      src: "/screens/desktop-1.png",
+      alt: "Desktop home",
+      caption: "Desktop home",
+      width: 1600,
+      height: 900,
+      device: "desktop",
+    },
   ],
 };
 
@@ -103,14 +140,19 @@ describe("ScreenshotViewer device toggle", () => {
   it("shows no toggle when a project has only one device", () => {
     render(<ScreenshotViewer project={project} />);
     openViewer();
-    expect(screen.queryByRole("group", { name: /screenshot device/i })).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("group", { name: /screenshot device/i }),
+    ).not.toBeInTheDocument();
   });
 
   it("defaults to mobile and filters the count and images to the active device", () => {
     render(<ScreenshotViewer project={responsiveProject} />);
     openViewer();
 
-    expect(screen.getByRole("button", { name: "MOBILE" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "MOBILE" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
     expect(screen.getByText("MOBILE HOME")).toBeInTheDocument();
   });
@@ -123,7 +165,10 @@ describe("ScreenshotViewer device toggle", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "DESKTOP" }));
 
-    expect(screen.getByRole("button", { name: "DESKTOP" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "DESKTOP" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     expect(screen.getByText("1 / 1")).toBeInTheDocument();
     expect(screen.getByText("DESKTOP HOME")).toBeInTheDocument();
   });
@@ -135,7 +180,10 @@ describe("ScreenshotViewer device toggle", () => {
     fireEvent.keyDown(screen.getByRole("dialog"), { key: "Escape" });
 
     openViewer();
-    expect(screen.getByRole("button", { name: "MOBILE" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "MOBILE" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
     expect(screen.getByText("1 / 2")).toBeInTheDocument();
   });
 });

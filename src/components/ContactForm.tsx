@@ -41,7 +41,13 @@ function ContactFormFields({ onSent }: { onSent: () => void }) {
         <label htmlFor="name" className="label block">
           NAME
         </label>
-        <input id="name" name="name" type="text" required className={fieldClass} />
+        <input
+          id="name"
+          name="name"
+          type="text"
+          required
+          className={fieldClass}
+        />
       </div>
 
       <div className="space-y-1.5">

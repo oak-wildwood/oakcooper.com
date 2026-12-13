@@ -21,7 +21,11 @@ function formDataFrom(fields: Record<string, string>) {
 }
 
 function validFormData() {
-  return formDataFrom({ name: "Ada", email: "ada@example.com", message: "Hello" });
+  return formDataFrom({
+    name: "Ada",
+    email: "ada@example.com",
+    message: "Hello",
+  });
 }
 
 describe("sendContactMessage", () => {
@@ -31,16 +35,27 @@ describe("sendContactMessage", () => {
   });
 
   it("rejects when a required field is missing", async () => {
-    const formData = formDataFrom({ name: "Ada", email: "ada@example.com", message: "" });
+    const formData = formDataFrom({
+      name: "Ada",
+      email: "ada@example.com",
+      message: "",
+    });
 
     const result = await sendContactMessage(initialState, formData);
 
-    expect(result).toEqual({ status: "error", message: "All fields are required." });
+    expect(result).toEqual({
+      status: "error",
+      message: "All fields are required.",
+    });
     expect(mockSend).not.toHaveBeenCalled();
   });
 
   it("rejects a malformed email address", async () => {
-    const formData = formDataFrom({ name: "Ada", email: "not-an-email", message: "Hello" });
+    const formData = formDataFrom({
+      name: "Ada",
+      email: "not-an-email",
+      message: "Hello",
+    });
 
     const result = await sendContactMessage(initialState, formData);
 
@@ -73,7 +88,10 @@ describe("sendContactMessage", () => {
 
     const result = await sendContactMessage(initialState, formData);
 
-    expect(result).toEqual({ status: "error", message: "Failed to send message." });
+    expect(result).toEqual({
+      status: "error",
+      message: "Failed to send message.",
+    });
   });
 
   it("returns an error state when the send call throws", async () => {
@@ -83,6 +101,9 @@ describe("sendContactMessage", () => {
 
     const result = await sendContactMessage(initialState, formData);
 
-    expect(result).toEqual({ status: "error", message: "Failed to send message." });
+    expect(result).toEqual({
+      status: "error",
+      message: "Failed to send message.",
+    });
   });
 });

@@ -46,14 +46,20 @@ describe("ContactForm", () => {
     fireEvent.click(screen.getByRole("button", { name: /send message/i }));
 
     await waitFor(() => {
-      expect(screen.getByText("Message sent successfully.")).toBeInTheDocument();
+      expect(
+        screen.getByText("Message sent successfully."),
+      ).toBeInTheDocument();
     });
     expect(screen.queryByLabelText("NAME")).not.toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: /send another message/i }));
+    fireEvent.click(
+      screen.getByRole("button", { name: /send another message/i }),
+    );
 
     expect(screen.getByLabelText("NAME")).toBeInTheDocument();
-    expect(screen.queryByText("Message sent successfully.")).not.toBeInTheDocument();
+    expect(
+      screen.queryByText("Message sent successfully."),
+    ).not.toBeInTheDocument();
   });
 
   it("shows an inline error and keeps the form visible when sending fails", async () => {

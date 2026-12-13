@@ -1,0 +1,43 @@
+name: CI
+
+# Runs on every pull request, Dependabot's included, so a dependency bump that
+# breaks the site shows up red before it merges.
+on:
+  pull_request:
+    paths-ignore:
+      - "README.md"
+      - "PLAN.md"
+      - "docs/**"
+  push:
+    branches: [main]
+    paths-ignore:
+      - "README.md"
+      - "PLAN.md"
+      - "docs/**"
+
+permissions:
+  contents: read
+
+# A newer push to the same PR cancels the run still going, so a burst of
+# pushes costs one run.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      # Builds the site, serves the production build, and loads it in a browser.
+      - run: npm run test:e2e
