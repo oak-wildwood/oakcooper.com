@@ -3,6 +3,7 @@ import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Work } from "@/components/Work";
+import { Writing } from "@/components/Writing";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
 
@@ -24,6 +25,7 @@ export default function Page() {
       <Experience />
       <Skills />
       <Work />
+      <Writing />
       <Testimonials />
       <Contact />
     </main>

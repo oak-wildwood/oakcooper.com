@@ -20,3 +20,19 @@ test("home page renders without errors", async ({ page }) => {
 
   expect(errors).toEqual([]);
 });
+
+test("writing index links to an article that renders", async ({ page }) => {
+  const errors: string[] = [];
+  page.on("pageerror", (err) => errors.push(err.message));
+
+  await page.goto("/writing");
+  await page
+    .getByRole("link", { name: /Resume PDFs vs\. the parsers/ })
+    .click();
+
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Resume PDFs vs. the parsers",
+  );
+  await expect(page.getByRole("heading", { name: "Oak Cooper" })).toBeVisible();
+  expect(errors).toEqual([]);
+});

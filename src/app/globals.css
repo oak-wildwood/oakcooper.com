@@ -131,3 +131,119 @@ body {
     inset: -0.875rem -0.5rem;
   }
 }
+
+/* Article reading copy. Prose comes from authored content, not components,
+   so it's styled by element here instead of utilities on every tag. Newsreader
+   at 20px and a 680px column keeps lines near 68 characters. */
+.article-body {
+  font-family: var(--font-read);
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-paper-dim);
+
+  & > * + * {
+    margin-top: 1.4em;
+  }
+
+  & h2 {
+    margin-top: 2.4em;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--color-paper);
+  }
+
+  & h2 + * {
+    margin-top: 0.8em;
+  }
+
+  & a {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold-line);
+    text-underline-offset: 0.2em;
+  }
+
+  & a:hover {
+    text-decoration-color: var(--color-gold);
+  }
+
+  & strong {
+    font-weight: 400;
+    color: var(--color-paper);
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.25em;
+  }
+
+  & ul {
+    list-style: none;
+  }
+
+  & ul > li {
+    position: relative;
+  }
+
+  & ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.1em;
+    top: 0.8em;
+    width: 0.45em;
+    height: 1px;
+    background: var(--color-line-500);
+  }
+
+  & ol {
+    list-style: decimal;
+  }
+
+  & li + li {
+    margin-top: 0.5em;
+  }
+
+  & blockquote {
+    border-top: 1px solid var(--color-line-700);
+    border-bottom: 1px solid var(--color-line-700);
+    padding: 1.4em 0;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--color-paper);
+  }
+
+  & :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.1em 0.35em;
+    background: var(--color-ink-700);
+    border: 1px solid var(--color-line-800);
+    color: var(--color-paper);
+  }
+
+  & pre {
+    overflow-x: auto;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ink-900);
+    border: 1px solid var(--color-line-800);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--color-paper-dim);
+  }
+
+  & .article-note {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    letter-spacing: 0.12em;
+    line-height: 1.6;
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed var(--color-line-600);
+    color: var(--color-paper-faint);
+  }
+}

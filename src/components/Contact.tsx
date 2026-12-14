@@ -9,7 +9,7 @@ export function Contact() {
       className="border-t border-line-700 bg-ink-800"
     >
       <div className="mx-auto max-w-[1600px] section-x py-16 lg:py-24">
-        <span className="label">07 &nbsp;/&nbsp; CONTACT</span>
+        <span className="label">08 &nbsp;/&nbsp; CONTACT</span>
 
         <h2
           id="contact-heading"

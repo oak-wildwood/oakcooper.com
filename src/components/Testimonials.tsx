@@ -9,7 +9,7 @@ export function Testimonials() {
       className="border-t border-line-700 bg-ink-800"
     >
       <div className="mx-auto max-w-[1600px] section-x py-16 lg:py-24">
-        <span className="label">06 &nbsp;/&nbsp; RECOMMENDATIONS</span>
+        <span className="label">07 &nbsp;/&nbsp; RECOMMENDATIONS</span>
         <div className="mt-5 h-0.5 w-11 bg-gold" />
         <h2
           id="recommendations-heading"

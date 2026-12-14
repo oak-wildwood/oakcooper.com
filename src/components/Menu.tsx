@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useActiveSection } from "@/hooks/useActiveSection";
 import { useCollapsedPastHero } from "@/hooks/useCollapsedPastHero";
 import { useEscapeToClose } from "@/hooks/useEscapeToClose";
@@ -32,6 +34,12 @@ const SECTION_IDS = SECTIONS.map(({ id }) => id);
 const HAMBURGER_BAR = "absolute h-px w-6 bg-paper";
 
 export function Menu() {
+  // Off the home page (e.g. /writing) the section links point back to the
+  // home page's sections, and WRITING is the active item instead.
+  const pathname = usePathname();
+  const onHome = pathname === "/";
+  const onWriting = pathname.startsWith("/writing");
+  const sectionHref = (id: string) => (onHome ? `#${id}` : `/#${id}`);
   const collapsed = useCollapsedPastHero("top");
   const activeSection = useActiveSection(SECTION_IDS);
   const [open, setOpen] = useState(false);
@@ -59,7 +67,8 @@ export function Menu() {
   const sectionLinks = SECTIONS.map(({ id, label }) => ({
     id,
     label,
-    isActive: id === activeSection,
+    href: sectionHref(id),
+    isActive: onHome && id === activeSection,
   }));
 
   return (
@@ -70,18 +79,18 @@ export function Menu() {
     >
       <div className="mx-auto flex max-w-[1600px] items-center justify-between section-x">
         <a
-          href="#top"
+          href={onHome ? "#top" : "/"}
           className="label hit-area text-paper hover:text-gold"
           onClick={() => setOpen(false)}
         >
           OAK COOPER
         </a>
 
-        <nav className="hidden gap-7 lg:flex">
-          {sectionLinks.map(({ id, label, isActive }) => (
+        <nav className="hidden items-center gap-7 lg:flex">
+          {sectionLinks.map(({ id, label, href, isActive }) => (
             <a
               key={id}
-              href={`#${id}`}
+              href={href}
               className={`label transition-colors hover:text-gold ${
                 isActive ? "text-gold" : "text-paper-faint"
               }`}
@@ -89,6 +98,17 @@ export function Menu() {
               {label}
             </a>
           ))}
+          {/* A separate page, not a section of this one — the divider says so. */}
+          <span aria-hidden="true" className="h-3.5 w-px bg-line-700" />
+          <Link
+            href="/writing"
+            aria-current={onWriting ? "page" : undefined}
+            className={`label transition-colors hover:text-gold ${
+              onWriting ? "text-gold" : "text-paper-dim"
+            }`}
+          >
+            WRITING
+          </Link>
         </nav>
 
         <button
@@ -132,13 +152,13 @@ export function Menu() {
               open ? "border-line-800" : "border-transparent"
             }`}
           >
-            {sectionLinks.map(({ id, label, isActive }) => (
+            {sectionLinks.map(({ id, label, href, isActive }) => (
               <li
                 key={id}
                 className="border-b border-line-800 last:border-none"
               >
                 <a
-                  href={`#${id}`}
+                  href={href}
                   onClick={() => setOpen(false)}
                   className={`label flex h-14 items-center text-sm transition-colors ${
                     isActive ? "text-gold" : "text-paper-faint"
@@ -148,6 +168,18 @@ export function Menu() {
                 </a>
               </li>
             ))}
+            <li className="border-t border-line-700">
+              <Link
+                href="/writing"
+                onClick={() => setOpen(false)}
+                aria-current={onWriting ? "page" : undefined}
+                className={`label flex h-14 items-center text-sm transition-colors ${
+                  onWriting ? "text-gold" : "text-paper-dim"
+                }`}
+              >
+                WRITING
+              </Link>
+            </li>
           </ul>
         </div>
       </nav>
