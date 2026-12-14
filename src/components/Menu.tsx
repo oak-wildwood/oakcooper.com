@@ -140,7 +140,7 @@ export function Menu() {
                 <a
                   href={`#${id}`}
                   onClick={() => setOpen(false)}
-                  className={`label flex h-14 items-center text-[13px] transition-colors ${
+                  className={`label flex h-14 items-center text-sm transition-colors ${
                     isActive ? "text-gold" : "text-paper-faint"
                   }`}
                 >

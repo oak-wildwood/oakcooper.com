@@ -42,7 +42,7 @@ export function ProjectPanel({
             <span className="label">
               {String(index + 1).padStart(2, "0")} &nbsp;/&nbsp; WORK
             </span>
-            <span className="label tracking-[0.18em]">{project.year}</span>
+            <span className="label tracking-[0.1em]">{project.year}</span>
           </div>
 
           <div className="mt-4.5 h-px bg-line-700" />
@@ -66,7 +66,7 @@ export function ProjectPanel({
             </p>
           )}
 
-          <p className="mt-6 max-w-[44ch] font-read text-[18px] font-light leading-relaxed text-paper-mute">
+          <p className="mt-6 max-w-[44ch] reading">
             <InlineCode text={project.blurb} />
           </p>
 
@@ -74,7 +74,7 @@ export function ProjectPanel({
             {project.stack.map((tech) => (
               <li
                 key={tech}
-                className={`px-3.5 py-1.5 font-mono text-[11px] font-semibold tracking-[0.1em] ${
+                className={`px-3.5 py-1.5 font-mono text-label font-semibold tracking-[0.04em] ${
                   polished
                     ? "border border-line-700 text-paper-dim"
                     : "border border-dashed border-line-700 text-paper-faint"
@@ -135,10 +135,10 @@ export function ProjectPanel({
               </div>
             )}
             <figcaption className="mt-3.5 flex items-center justify-between">
-              <span className="label tracking-[0.18em]">
+              <span className="label tracking-[0.1em]">
                 {cover ? cover.caption.toUpperCase() : "—"}
               </span>
-              <span className="label text-[11px] tracking-[0.12em]">
+              <span className="label tracking-[0.04em]">
                 {project.screens.length > 0
                   ? `1 / ${project.screens.length}`
                   : "0 / 0"}

@@ -26,8 +26,8 @@
   /* Text. */
   --color-paper: #f1eee7; /* primary */
   --color-paper-dim: #c2c6d8; /* secondary */
-  --color-paper-mute: #9096a8; /* body copy */
-  --color-paper-faint: #7f849a; /* labels, metadata: 4.5:1 or better */
+  --color-paper-mute: #a3a9bb; /* body copy: about 8:1 */
+  --color-paper-faint: #9297ad; /* labels, metadata: about 6.5:1 */
   --color-paper-ghost: #4a5170; /* disabled, empty states */
 
   /* The one accent. */
@@ -40,6 +40,10 @@
   --font-display: var(--font-space-grotesk), system-ui, sans-serif;
   --font-read: var(--font-newsreader), Georgia, serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+
+  /* The smallest size on the site: every mono label, tag, date and button.
+     Letterspacing is tuned to it, so check widths before changing either. */
+  --text-label: 0.8125rem;
 
   /* One panel is slightly short of the viewport so a sliver of the next always
      shows — the cue that the stack keeps going. */
@@ -73,10 +77,20 @@ body {
    one repeated pattern worth a class rather than five utilities each time. */
 @utility label {
   font-family: var(--font-mono);
-  font-size: 11.5px;
+  font-size: var(--text-label);
   font-weight: 600;
-  letter-spacing: 0.25em;
+  letter-spacing: 0.16em;
   color: var(--color-paper-faint);
+}
+
+/* Paragraph copy. Regular weight rather than light: thin strokes on a dark
+   ground read dimmer than their contrast ratio. Light is for display sizes. */
+@utility reading {
+  font-family: var(--font-read);
+  font-size: 1.125rem;
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--color-paper-mute);
 }
 
 /* Every full-width section shares this horizontal gutter — extracted once it
@@ -100,10 +114,10 @@ body {
    element's state. */
 @utility action-label {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   line-height: 1rem;
   font-weight: 600;
-  letter-spacing: 0.16em;
+  letter-spacing: 0.1em;
 }
 
 /* Grows a small text control's clickable area to about 44px without moving
