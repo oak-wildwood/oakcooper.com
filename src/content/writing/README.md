@@ -3,6 +3,10 @@
 Each article is one MDX file in this folder. The file name is the URL:
 `resume-pdfs-vs-the-parsers.mdx` is served at `/writing/resume-pdfs-vs-the-parsers`.
 
+`formatting-sample.mdx` is a permanent draft that exercises every element. It
+never publishes; it keeps the build working when no article exists and gives
+preview deployments a page for checking styles. Keep it.
+
 ## Frontmatter
 
 Every file starts with a block like this:
