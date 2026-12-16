@@ -11,16 +11,16 @@ As part of this job search I tweak my resume constantly, often with a toolkit I'
 > [!aside] Why I send PDFs
 > A PDF looks exactly the same on a recruiter's laptop as it does on mine: my fonts, my spacing, clickable links, and a two-page resume stays two pages. A Word file usually parses more reliably, but it can reflow on someone else's machine, and the design I worked on is gone.
 
-With all these resume variants, I started to wonder whether my edits were causing applicant tracking systems (ATS) to garble my resume, or worse, drop it. A revision can quietly break how the text extracts even though the PDF looks fine. Those parsers decide whether a human ever sees the resume, and they're black boxes, so I wanted a deterministic way to see my resume the way they do.
+With all these resume variants, I started to wonder whether my edits were causing applicant tracking systems (ATS) to garble my resume. A revision can quietly break how the text extracts even though the PDF looks fine. Those parsers shape what a recruiter sees and searches, and they're black boxes, so I wanted a deterministic way to see my resume the way they do.
 
 > [!aside] What an ATS does with your resume
 > Roughly three steps. First it pulls the raw text out of the file. Then it turns that text into fields: your name, email, each job's title, company and dates, and your skills. Last, it matches and ranks candidates against the job. Employers can tune that last step (knockout questions, keyword searches, match scores), but not the first two. If step one garbles your text, everything after it works from the garbled version.
 
-So I built **[resume-lint](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers)**. It runs the PDF through five open-source text extractors (the same kind of PDF text extraction every parser starts with) and fails if any of them reads different words, or the same words in a different order, than what I wrote. It also flags hidden characters, missing keywords and fonts that won't map to text.
+So I built **[resume-lint](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers)**. It runs the PDF through five open-source text extractors (the same kind of PDF text extraction most parsers start with) and fails if any of them reads different words, or the same words in a different order, than what I wrote. It also flags hidden characters, fonts that won't map to text and, if you give it a list, missing keywords.
 
 It caught something on its first run. The fancy fonts I'd just added were part of the problem: in my skills section, Vue and TypeScript came out run together with no space between them. The PDF looked perfect. A parser would have read a skill nobody has heard of.
 
-resume-lint lives in my [claude-code-job-search repo](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers) for now. Setup is three commands, then point it at your PDF and a plain-text copy of the same resume:
+resume-lint lives in my [claude-code-job-search repo](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers) for now. Setup takes a few commands, then point it at your PDF and a plain-text copy of the same resume:
 
 ```bash
 resume-lint my-resume.pdf --source my-resume.txt --html
@@ -31,10 +31,10 @@ Or ask Claude Code with `/resume-lint`. You get a self-contained HTML report you
 ![resume-lint report](/writing/resume-lint-report.png)
 
 > [!aside] Resume in Google Docs?
-> Use File → Download → Plain text for the source and File → Download → PDF for the PDF, and download both again after each edit. Expect the Docs PDF to get flagged for zero-width spaces: Docs adds an invisible character after every bullet, and it's really in the PDF.
+> Use File → Download → Plain text for the source and File → Download → PDF for the PDF, and download both again after each edit. Expect the Docs PDF to get flagged for zero-width spaces: Docs adds an invisible character after bullets, and it's really in the PDF.
 
 > [!aside] No resume handy?
-> The repo includes an invented one, so you can see a full report first:
+> The repo includes an invented one, so you can see a full report first. From the `resume-lint` folder:
 >
 > ```bash
 > resume-lint example/resume.pdf --source example/resume.txt --html
