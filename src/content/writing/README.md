@@ -52,3 +52,27 @@ A draft page carries a "Draft" banner so a preview is never mistaken for live.
 Body text is Markdown (GitHub-flavored: tables, task lists, strikethrough)
 plus anything MDX allows. Comments look like `{/* this */}`; HTML comments
 aren't valid MDX.
+
+## Asides
+
+Write them as Obsidian callouts, so a note pasted from the vault works as is:
+
+```md
+> [!aside] Why I send PDFs
+> A PDF looks exactly the same on a recruiter's laptop as it does on mine…
+```
+
+Put each one after the paragraph it belongs to. From 1440px wide they sit in
+the right margin beside that paragraph; narrower, they appear inline. The main
+text should read straight through without them.
+
+## Images
+
+Put the file in `public/writing/` and reference it on a line of its own:
+
+```md
+![resume-lint report](/writing/resume-lint-report.png)
+```
+
+It shows as a cropped thumbnail with the alt text as its caption; clicking it
+opens the full image in a lightbox. Write the alt text as the caption you want.
