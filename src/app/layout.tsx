@@ -1,26 +1,35 @@
 import type { Metadata } from "next";
-import { Space_Grotesk, Newsreader, JetBrains_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { Menu } from "@/components/Menu";
 import { getArticles } from "@/lib/articles";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
+// Self-hosted variable fonts (latin subset, from Google Fonts, SIL OFL 1.1).
+// Committed rather than fetched by next/font/google, so a build never depends
+// on reaching Google. Visitors get the same files either way: next/font
+// serves them from this site.
+const spaceGrotesk = localFont({
+  src: "./fonts/SpaceGrotesk-Variable.woff2",
   variable: "--font-space-grotesk",
-  subsets: ["latin"],
+  weight: "300 700",
+  display: "swap",
 });
 
-const newsreader = Newsreader({
+const newsreader = localFont({
+  src: "./fonts/Newsreader-Variable.woff2",
   variable: "--font-newsreader",
-  subsets: ["latin"],
-  weight: ["300", "400"],
+  weight: "300 400",
+  display: "swap",
+  adjustFontFallback: "Times New Roman",
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const jetbrainsMono = localFont({
+  src: "./fonts/JetBrainsMono-Variable.woff2",
   variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: "400 600",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
