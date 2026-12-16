@@ -18,7 +18,7 @@ With all these resume variants, I started to wonder whether my edits were causin
 
 So I built **[resume-lint](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers)**. It runs the PDF through five open-source text extractors (the same kind of PDF text extraction every parser starts with) and fails if any of them reads different words, or the same words in a different order, than what I wrote. It also flags hidden characters, missing keywords and fonts that won't map to text.
 
-It caught something on its first run. The fancy fonts I'd just added were part of the problem: in my skills section, [two of my key skills, e.g. "XY"] came out run together with no space between them. The PDF looked perfect. A parser would have read a skill nobody has heard of.
+It caught something on its first run. The fancy fonts I'd just added were part of the problem: in my skills section, Vue and TypeScript came out run together with no space between them. The PDF looked perfect. A parser would have read a skill nobody has heard of.
 
 resume-lint lives in my [claude-code-job-search repo](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers) for now. Setup is three commands, then point it at your PDF and a plain-text copy of the same resume:
 
