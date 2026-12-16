@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthorBlock } from "@/components/AuthorBlock";
+import { ShareButton } from "@/components/ShareButton";
 import { formatDate, getArticle, getArticles } from "@/lib/articles";
+import { SITE_URL } from "@/lib/site";
 
 // Every article is prerendered at build time; any other slug is a 404.
 export const dynamicParams = false;
@@ -16,9 +18,23 @@ export async function generateMetadata({
 }: PageProps<"/writing/[slug]">): Promise<Metadata> {
   const article = await getArticle((await params).slug);
   if (!article) return {};
+  const url = `/writing/${article.slug}`;
   return {
     title: `${article.title} — Oak Cooper`,
     description: article.summary,
+    alternates: { canonical: url },
+    // The share image comes from opengraph-image.tsx beside this file.
+    openGraph: {
+      type: "article",
+      url,
+      title: article.title,
+      description: article.summary,
+      siteName: "Oak Cooper",
+      publishedTime: article.date,
+      authors: ["Oak Cooper"],
+      tags: article.tags,
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
@@ -61,16 +77,25 @@ export default async function ArticlePage({
           <Body />
         </div>
 
-        {article.tags.length > 0 && (
-          <p className="mt-14 flex flex-wrap gap-x-3 gap-y-2 font-mono text-label tracking-[0.15em]">
-            <span className="text-paper-faint">FILED UNDER</span>
-            {article.tags.map((tag) => (
-              <span key={tag} className="text-paper-dim">
-                {tag.toUpperCase()}
-              </span>
-            ))}
-          </p>
-        )}
+        <div className="mt-14 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-4">
+          {article.tags.length > 0 ? (
+            <p className="flex flex-wrap gap-x-3 gap-y-2 font-mono text-label tracking-[0.15em]">
+              <span className="text-paper-faint">FILED UNDER</span>
+              {article.tags.map((tag) => (
+                <span key={tag} className="text-paper-dim">
+                  {tag.toUpperCase()}
+                </span>
+              ))}
+            </p>
+          ) : (
+            <span />
+          )}
+          <ShareButton
+            url={`${SITE_URL}/writing/${article.slug}`}
+            title={article.title}
+            text={article.summary}
+          />
+        </div>
 
         <AuthorBlock />
 
