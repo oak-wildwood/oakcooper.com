@@ -7,6 +7,10 @@ export const metadata: Metadata = {
   title: "Writing — Oak Cooper",
   description:
     "Short pieces on things I tested, measured or got wrong, written up so the next person doesn't have to.",
+  alternates: {
+    canonical: "/writing",
+    types: { "application/rss+xml": "/writing/feed.xml" },
+  },
 };
 
 export default async function WritingIndex() {

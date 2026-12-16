@@ -16,9 +16,23 @@ export async function generateMetadata({
 }: PageProps<"/writing/[slug]">): Promise<Metadata> {
   const article = await getArticle((await params).slug);
   if (!article) return {};
+  const url = `/writing/${article.slug}`;
   return {
     title: `${article.title} — Oak Cooper`,
     description: article.summary,
+    alternates: { canonical: url },
+    // The share image comes from opengraph-image.tsx beside this file.
+    openGraph: {
+      type: "article",
+      url,
+      title: article.title,
+      description: article.summary,
+      siteName: "Oak Cooper",
+      publishedTime: article.date,
+      authors: ["Oak Cooper"],
+      tags: article.tags,
+    },
+    twitter: { card: "summary_large_image" },
   };
 }
 
