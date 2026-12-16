@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { ImageResponse } from "next/og";
-import { formatDate, getArticle, getArticles } from "@/lib/articles";
+import { formatDate, getArticles } from "@/lib/articles";
 
 // The link-preview card for an article: LinkedIn, Slack and the rest show it.
 export const alt = "Article from oakcooper.com";
@@ -22,7 +22,9 @@ export default async function Image({
 }: {
   params: Promise<{ slug: string }>;
 }) {
-  const article = await getArticle((await params).slug);
+  // Metadata only: no need to import the compiled MDX body.
+  const { slug } = await params;
+  const article = (await getArticles()).find((a) => a.slug === slug);
   if (!article) throw new Error("No article for this share image");
 
   const [grotesk, mono, serif] = await Promise.all([
@@ -79,6 +81,9 @@ export default async function Image({
         </div>
         <div
           style={{
+            // Two lines at most, so a long summary can't crowd the footer.
+            display: "block",
+            lineClamp: 2,
             fontFamily: "Newsreader",
             fontSize: 34,
             lineHeight: 1.35,
