@@ -343,6 +343,27 @@ Needs index state, keyboard navigation (arrows, Escape), and focus management.
   only, not a claim of improving the metrics. `SKILLS` left alone: it's banded by depth and
   doesn't list vendor features. Both site PDFs re-copied from the canonical builds.
 
+### Writing section (/writing) — built on a branch, 2026-12-16
+
+Short think pieces (600–1,200 words) live on the site first; LinkedIn gets a
+shorter post that links back. Decided in a design session:
+
+- **Where:** `/writing` and `/writing/<slug>`. WRITING sits last in the menu,
+  after a divider, because it's a separate page rather than a home section. The
+  home page's "06 / Writing" section (latest three) sits between Work and
+  Recommendations so the claim and record still come first.
+- **Authoring:** one MDX file per article in `src/content/writing/`, YAML
+  frontmatter (title, summary, date, tags, draft). No admin or CMS: drafts are
+  private by build rules, not by sign-in. `src/content/writing/README.md` is
+  the workflow.
+- **Drafts:** visible in `next dev`, on Vercel previews and with
+  `SHOW_DRAFTS=1`; never in production. The menu link, home section and
+  `/writing` index only exist once something is published.
+- **Every article ends with an author block** (role, claim, open-to-work,
+  work/resume/LinkedIn links), since most readers arrive from LinkedIn.
+- Still open: article page details (code highlighting, figures, a carousel for
+  extractor output), the index layout, OG images, canonical URLs, RSS.
+
 ### 5. Phase 4 — Server features
 
 Contact form as a **Server Action** (Oak writes this — highest-value learning in the

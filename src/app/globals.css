@@ -131,3 +131,192 @@ body {
     inset: -0.875rem -0.5rem;
   }
 }
+
+/* Article reading copy. Prose comes from authored content, not components,
+   so it's styled by element here instead of utilities on every tag. Newsreader
+   at 20px and a 680px column keeps lines near 68 characters. */
+.article-body {
+  font-family: var(--font-read);
+  font-size: 1.25rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--color-paper-dim);
+
+  & > * + * {
+    margin-top: 1.4em;
+  }
+
+  & h2 {
+    margin-top: 2.4em;
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 500;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    color: var(--color-paper);
+  }
+
+  & h2 + * {
+    margin-top: 0.8em;
+  }
+
+  & a {
+    color: var(--color-gold);
+    text-decoration: underline;
+    text-decoration-color: var(--color-gold-line);
+    text-underline-offset: 0.2em;
+  }
+
+  & a:hover {
+    text-decoration-color: var(--color-gold);
+  }
+
+  & strong {
+    font-weight: 400;
+    color: var(--color-paper);
+  }
+
+  & ul,
+  & ol {
+    padding-left: 1.25em;
+  }
+
+  & ul {
+    list-style: none;
+  }
+
+  & ul > li {
+    position: relative;
+  }
+
+  & ul > li::before {
+    content: "";
+    position: absolute;
+    left: -1.1em;
+    top: 0.8em;
+    width: 0.45em;
+    height: 1px;
+    background: var(--color-line-500);
+  }
+
+  & ol {
+    list-style: decimal;
+  }
+
+  & li + li {
+    margin-top: 0.5em;
+  }
+
+  & blockquote {
+    border-top: 1px solid var(--color-line-700);
+    border-bottom: 1px solid var(--color-line-700);
+    padding: 1.4em 0;
+    font-size: 1.5rem;
+    line-height: 1.5;
+    font-style: italic;
+    color: var(--color-paper);
+  }
+
+  & :not(pre) > code {
+    font-family: var(--font-mono);
+    font-size: 0.8em;
+    padding: 0.1em 0.35em;
+    background: var(--color-ink-700);
+    border: 1px solid var(--color-line-800);
+    color: var(--color-paper);
+  }
+
+  & pre {
+    overflow-x: auto;
+    padding: 1.25rem 1.5rem;
+    background: var(--color-ink-900);
+    border: 1px solid var(--color-line-800);
+    font-family: var(--font-mono);
+    font-size: 0.875rem;
+    line-height: 1.7;
+    color: var(--color-paper-dim);
+  }
+
+  /* Asides: `> [!aside] Title` in the MDX. A second voice beside the prose —
+     Space Grotesk, smaller, under a small-caps title — so the main text reads
+     straight through without them. Inline on narrow screens; in the right
+     margin, beside the paragraph they follow, from 90rem up. */
+  & .callout {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-paper-mute);
+    border-top: 1px solid var(--color-line-700);
+    padding-top: 0.9rem;
+  }
+
+  & [data-callout-title] {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-paper-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  & [data-callout-body] > * + * {
+    margin-top: 0.75em;
+  }
+
+  & .callout pre {
+    margin-top: 0.75em;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Room for a 16.5rem note beside the centered 680px column. */
+  @media (min-width: 90rem) {
+    & .callout {
+      float: right;
+      clear: right;
+      width: 16.5rem;
+      /* Out past the 680px column into the margin; the negative margin keeps
+         the float from narrowing the prose beside it. */
+      margin: 0.35rem -19.5rem 1.5rem 0;
+    }
+  }
+
+  /* Keep margin notes inside the body, ahead of the tags and author block. */
+  &::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  & .article-image {
+    margin-block: 2.4em;
+  }
+
+  & table {
+    display: block;
+    overflow-x: auto;
+    border-collapse: collapse;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  & th,
+  & td {
+    padding: 0.6em 1.2em 0.6em 0;
+    border-bottom: 1px solid var(--color-line-800);
+    text-align: left;
+    vertical-align: top;
+  }
+
+  & th {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-paper-faint);
+    border-bottom-color: var(--color-line-700);
+  }
+}

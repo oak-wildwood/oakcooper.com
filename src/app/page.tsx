@@ -3,8 +3,10 @@ import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
 import { Skills } from "@/components/Skills";
 import { Work } from "@/components/Work";
+import { Writing } from "@/components/Writing";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
+import { getArticles } from "@/lib/articles";
 
 /**
  * One long scroll. Claim first, evidence after: who I am and what I have done,
@@ -16,7 +18,11 @@ import { Contact } from "@/components/Contact";
  * self-contained client islands mounted a level down, inside otherwise-static
  * sections.
  */
-export default function Page() {
+export default async function Page() {
+  // Writing renders only once an article is published; the sections after it
+  // number themselves from that, so the labels never skip.
+  const hasWriting = (await getArticles()).length > 0;
+  const next = hasWriting ? 7 : 6;
   return (
     <main>
       <Hero />
@@ -24,8 +30,9 @@ export default function Page() {
       <Experience />
       <Skills />
       <Work />
-      <Testimonials />
-      <Contact />
+      <Writing />
+      <Testimonials number={next} />
+      <Contact number={next + 1} />
     </main>
   );
 }

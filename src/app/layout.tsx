@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Space_Grotesk, Newsreader, JetBrains_Mono } from "next/font/google";
 import { Analytics } from "@vercel/analytics/next";
 import { Menu } from "@/components/Menu";
+import { getArticles } from "@/lib/articles";
 import "./globals.css";
 
 const spaceGrotesk = Space_Grotesk({
@@ -27,14 +28,16 @@ export const metadata: Metadata = {
     "Product engineer who builds the UI and owns the outcome for the user. Twenty-five years in software: .NET, Angular, Vue, NestJS, TypeScript.",
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  // The WRITING link appears once there is something published to read.
+  const hasWriting = (await getArticles()).length > 0;
   return (
     <html
       lang="en"
       className={`${spaceGrotesk.variable} ${newsreader.variable} ${jetbrainsMono.variable} h-full`}
     >
       <body className="min-h-full">
-        <Menu />
+        <Menu showWriting={hasWriting} />
         {children}
         <Analytics />
       </body>

@@ -1,0 +1,39 @@
+---
+title: Formatting sample
+summary: A permanent draft that shows every element an article can use.
+date: 2026-01-01
+tags: [Sample]
+draft: true
+---
+
+{/* Never published. It keeps the pipeline building when no article exists yet, and gives preview deployments one page that exercises every style. */}
+
+This page is a fixture, not an article. It stays a draft, so it only renders locally and on preview deployments. Use it to check typography and components after a style change.
+
+## A section heading
+
+A paragraph with a [link](https://github.com/oak-wildwood/oakcooper.com), some **bold**, some _italic_ and a bit of `inline code`.
+
+> [!aside] An aside
+> Asides sit in the right margin from 1440px wide and inline below that. The main text should read straight through without them.
+
+- A list item
+- Another list item
+- A third, long enough to wrap onto a second line at narrow widths so the hanging indent is visible.
+
+> A blockquote sits between two rules.
+
+```ts
+const greeting: string = "hello";
+```
+
+| Column | Another column |
+| ------ | -------------- |
+| One    | Two            |
+
+![Cairn's export screen](/screens/cairn/export.png)
+
+> [!aside] A second aside
+> Margin notes stack without overlapping when two come close together.
+
+A closing paragraph.
