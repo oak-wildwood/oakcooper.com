@@ -261,7 +261,6 @@ body {
     margin-bottom: 0.5rem;
   }
 
-
   & [data-callout-body] > * + * {
     margin-top: 0.75em;
   }
