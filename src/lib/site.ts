@@ -6,8 +6,12 @@
 export const SITE_URL = "https://oakcooper.com";
 
 /** True for a link that leaves this site, so it can open in a new tab. */
-export const isExternalLink = (href: string | undefined): boolean =>
-  !!href &&
-  /^https?:\/\//i.test(href) &&
-  !href.startsWith(SITE_URL) &&
-  !href.startsWith(SITE_URL.replace("://", "://www."));
+export function isExternalLink(href: string | undefined): boolean {
+  if (!href || !/^https?:\/\//i.test(href)) return false;
+  try {
+    const host = new URL(href).hostname.replace(/^www\./, "");
+    return host !== new URL(SITE_URL).hostname;
+  } catch {
+    return false;
+  }
+}
