@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { ArticleRow } from "@/components/ArticleRow";
-import { PUBLISHED_ARTICLES } from "@/lib/articles";
+import { getArticles } from "@/lib/articles";
 
 /**
  * The home page's pointer to /writing: the latest few articles. Sits after
@@ -8,8 +8,8 @@ import { PUBLISHED_ARTICLES } from "@/lib/articles";
  * Recommendations so those stay right above Contact. Renders nothing until an
  * article is published.
  */
-export function Writing() {
-  const latest = PUBLISHED_ARTICLES.slice(0, 3);
+export async function Writing() {
+  const latest = (await getArticles()).slice(0, 3);
   if (latest.length === 0) return null;
 
   return (

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { ArticleRow } from "@/components/ArticleRow";
-import { PUBLISHED_ARTICLES } from "@/lib/articles";
+import { getArticles } from "@/lib/articles";
 
 export const metadata: Metadata = {
   title: "Writing — Oak Cooper",
@@ -8,7 +9,11 @@ export const metadata: Metadata = {
     "Short pieces on things I tested, measured or got wrong, written up so the next person doesn't have to.",
 };
 
-export default function WritingIndex() {
+export default async function WritingIndex() {
+  const articles = await getArticles();
+  // Nothing published yet: the section stays invisible, so no empty page.
+  if (articles.length === 0) notFound();
+
   return (
     <main className="mx-auto max-w-[1600px] section-x pt-32 pb-24 lg:pt-40">
       <div className="mx-auto max-w-[860px]">
@@ -23,7 +28,7 @@ export default function WritingIndex() {
         </p>
 
         <ul className="mt-14 border-t border-line-700">
-          {PUBLISHED_ARTICLES.map((article) => (
+          {articles.map((article) => (
             <ArticleRow key={article.slug} article={article} />
           ))}
         </ul>

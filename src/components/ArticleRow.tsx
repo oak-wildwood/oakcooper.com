@@ -1,8 +1,8 @@
 import Link from "next/link";
-import { formatDate, type Article } from "@/lib/articles";
+import { formatDate, type ArticleMeta } from "@/lib/article-meta";
 
 /** One article in a list: the home page's Writing section and /writing. */
-export function ArticleRow({ article }: { article: Article }) {
+export function ArticleRow({ article }: { article: ArticleMeta }) {
   return (
     <li className="border-b border-line-800">
       <Link
@@ -24,6 +24,7 @@ export function ArticleRow({ article }: { article: Article }) {
           </span>
           <span className="mt-1 font-mono text-[11.5px] tracking-[0.15em] text-paper-faint">
             {article.readingMinutes} MIN READ
+            {article.draft && <span className="ml-3 text-gold">DRAFT</span>}
           </span>
         </span>
         <span

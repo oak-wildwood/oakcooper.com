@@ -2,19 +2,19 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthorBlock } from "@/components/AuthorBlock";
-import { PUBLISHED_ARTICLES, formatDate, getArticle } from "@/lib/articles";
+import { formatDate, getArticle, getArticles } from "@/lib/articles";
 
 // Every article is prerendered at build time; any other slug is a 404.
 export const dynamicParams = false;
 
-export function generateStaticParams() {
-  return PUBLISHED_ARTICLES.map(({ slug }) => ({ slug }));
+export async function generateStaticParams() {
+  return (await getArticles()).map(({ slug }) => ({ slug }));
 }
 
 export async function generateMetadata({
   params,
 }: PageProps<"/writing/[slug]">): Promise<Metadata> {
-  const article = getArticle((await params).slug);
+  const article = await getArticle((await params).slug);
   if (!article) return {};
   return {
     title: `${article.title} — Oak Cooper`,
@@ -25,13 +25,18 @@ export async function generateMetadata({
 export default async function ArticlePage({
   params,
 }: PageProps<"/writing/[slug]">) {
-  const article = getArticle((await params).slug);
+  const article = await getArticle((await params).slug);
   if (!article) notFound();
   const { Body } = article;
 
   return (
     <main className="mx-auto max-w-[1600px] section-x pt-32 pb-24 lg:pt-40">
       <article className="mx-auto max-w-[680px]">
+        {article.draft && (
+          <p className="mb-10 border border-dashed border-line-600 px-4 py-3 font-mono text-label tracking-[0.12em] text-paper-faint">
+            DRAFT · ONLY VISIBLE LOCALLY AND ON PREVIEW DEPLOYMENTS
+          </p>
+        )}
         <header>
           <p className="label">
             <Link href="/writing" className="hover:text-gold">

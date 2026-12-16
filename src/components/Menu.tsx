@@ -33,7 +33,7 @@ const SECTION_IDS = SECTIONS.map(({ id }) => id);
 // between them, per bar, below.
 const HAMBURGER_BAR = "absolute h-px w-6 bg-paper";
 
-export function Menu() {
+export function Menu({ showWriting }: { showWriting: boolean }) {
   // Off the home page (e.g. /writing) the section links point back to the
   // home page's sections, and WRITING is the active item instead.
   const pathname = usePathname();
@@ -98,17 +98,21 @@ export function Menu() {
               {label}
             </a>
           ))}
-          {/* A separate page, not a section of this one — the divider says so. */}
-          <span aria-hidden="true" className="h-3.5 w-px bg-line-700" />
-          <Link
-            href="/writing"
-            aria-current={onWriting ? "page" : undefined}
-            className={`label transition-colors hover:text-gold ${
-              onWriting ? "text-gold" : "text-paper-dim"
-            }`}
-          >
-            WRITING
-          </Link>
+          {showWriting && (
+            <>
+              {/* A separate page, not a section of this one — the divider says so. */}
+              <span aria-hidden="true" className="h-3.5 w-px bg-line-700" />
+              <Link
+                href="/writing"
+                aria-current={onWriting ? "page" : undefined}
+                className={`label transition-colors hover:text-gold ${
+                  onWriting ? "text-gold" : "text-paper-dim"
+                }`}
+              >
+                WRITING
+              </Link>
+            </>
+          )}
         </nav>
 
         <button
@@ -168,18 +172,20 @@ export function Menu() {
                 </a>
               </li>
             ))}
-            <li className="border-t border-line-700">
-              <Link
-                href="/writing"
-                onClick={() => setOpen(false)}
-                aria-current={onWriting ? "page" : undefined}
-                className={`label flex h-14 items-center text-sm transition-colors ${
-                  onWriting ? "text-gold" : "text-paper-dim"
-                }`}
-              >
-                WRITING
-              </Link>
-            </li>
+            {showWriting && (
+              <li className="border-t border-line-700">
+                <Link
+                  href="/writing"
+                  onClick={() => setOpen(false)}
+                  aria-current={onWriting ? "page" : undefined}
+                  className={`label flex h-14 items-center text-sm transition-colors ${
+                    onWriting ? "text-gold" : "text-paper-dim"
+                  }`}
+                >
+                  WRITING
+                </Link>
+              </li>
+            )}
           </ul>
         </div>
       </nav>

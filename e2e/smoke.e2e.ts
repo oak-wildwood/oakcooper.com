@@ -21,18 +21,15 @@ test("home page renders without errors", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
-test("writing index links to an article that renders", async ({ page }) => {
-  const errors: string[] = [];
-  page.on("pageerror", (err) => errors.push(err.message));
+test("draft articles stay off the production site", async ({ page }) => {
+  // The only article so far is a draft, so production shows no Writing
+  // section, no menu link, and 404s for its URL.
+  await page.goto("/");
+  await expect(page.locator("#writing")).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "WRITING" })).toHaveCount(0);
 
-  await page.goto("/writing");
-  await page
-    .getByRole("link", { name: /Resume PDFs vs\. the parsers/ })
-    .click();
-
-  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Resume PDFs vs. the parsers",
-  );
-  await expect(page.getByRole("heading", { name: "Oak Cooper" })).toBeVisible();
-  expect(errors).toEqual([]);
+  const article = await page.goto("/writing/resume-pdfs-vs-the-parsers");
+  expect(article?.status()).toBe(404);
+  const index = await page.goto("/writing");
+  expect(index?.status()).toBe(404);
 });
