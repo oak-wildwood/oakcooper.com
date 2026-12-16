@@ -67,7 +67,7 @@ export const ROLES: Role[] = [
       },
       {
         lead: "Set up browser monitoring twice",
-        text: " — New Relic, then Datadog — and linked browser sessions to backend traces, so a slow page could be traced to the API behind it.",
+        text: " — New Relic, then Datadog — tracked Core Web Vitals and linked browser sessions to backend traces, so a slow page could be traced to the API behind it.",
       },
       {
         lead: "Designed the alert for the outage nobody saw",

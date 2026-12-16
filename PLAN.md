@@ -337,6 +337,11 @@ Needs index state, keyboard navigation (arrows, Escape), and focus management.
   unchanged, since it doesn't carry personal projects.
   The Frontend resume gained a Family Meal project entry (Angular 21 SSR, Supabase, public
   repo) after Postmarked; it stays at 2 pages.
+- ✅ **Core Web Vitals on the monitoring bullet — done 2026-12-15.** Both resumes' ACV
+  browser-monitoring bullet now says it tracked Core Web Vitals, and the Skills line reads
+  "New Relic (Browser, Core Web Vitals)". The site bullet got the same phrase. It's monitoring
+  only, not a claim of improving the metrics. `SKILLS` left alone: it's banded by depth and
+  doesn't list vendor features. Both site PDFs re-copied from the canonical builds.
 
 ### 5. Phase 4 — Server features
 
