@@ -7,6 +7,8 @@ export const PROFILE = {
   linkedin: "https://linkedin.com/in/oakcooper",
   github: "https://github.com/oak-wildwood",
   available: true,
+  /** The short version, for the author block at the end of each article. */
+  bio: "I build the UI, and I own whether it works for the user once it ships. Twenty-five years in software, from .NET backends to Angular, Vue and NestJS.",
   claim:
     "I build the UI, and I own whether it works for the user once it ships. Twenty-five years in software, from .NET backends to Angular and Vue. The last four went into a ~300-component Vue app and the NestJS/GraphQL services behind it: I built features across both, co-led its move to Vue 3, and set how the team used AI without letting speed cost quality.",
 } as const;
