@@ -10,7 +10,10 @@ import { useRef } from "react";
  * Plain <img> rather than next/image: Markdown gives a src and alt but no
  * dimensions, and the full-size view needs the original file anyway.
  */
-export function ArticleImage({ src, alt }: { src: string; alt: string }) {
+export function ArticleImage({ src, alt }: { src: string; alt?: string }) {
+  // The caption doubles as the button's accessible name, so the thumbnail
+  // itself is decorative (alt="") and the name isn't read twice.
+  const label = alt?.trim() || "Image";
   const dialogRef = useRef<HTMLDialogElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
 
@@ -30,19 +33,19 @@ export function ArticleImage({ src, alt }: { src: string; alt: string }) {
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img
           src={src}
-          alt={alt}
+          alt=""
           loading="lazy"
           className="block aspect-[16/10] w-full object-cover object-top"
         />
         <span className="flex items-center justify-between border-t border-line-700 px-4 py-3 font-mono text-label tracking-[0.12em] text-paper-faint group-hover:text-gold">
-          <span>{alt.toUpperCase()}</span>
+          <span>{label.toUpperCase()}</span>
           <span aria-hidden="true">VIEW FULL SIZE ↗</span>
         </span>
       </button>
 
       <dialog
         ref={dialogRef}
-        aria-label={alt}
+        aria-label={label}
         onClick={(e) => {
           // A click on the backdrop (the dialog itself, outside its content) closes it.
           if (e.target === e.currentTarget) e.currentTarget.close();
@@ -51,7 +54,7 @@ export function ArticleImage({ src, alt }: { src: string; alt: string }) {
       >
         <div className="flex items-center justify-between border-b border-line-700 px-4 py-2">
           <span className="font-mono text-label tracking-[0.12em] text-paper-faint">
-            {alt.toUpperCase()}
+            {label.toUpperCase()}
           </span>
           <form method="dialog">
             <button

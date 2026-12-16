@@ -27,9 +27,7 @@ export function AuthorBlock() {
         style={{ boxShadow: "0 0 10px rgba(232,201,140,.5)" }}
       />
       <p className="mt-5.5 max-w-[52ch] font-read text-lg font-light leading-[1.65] text-paper-dim">
-        I build the UI, and I own whether it works for the user once it ships.
-        Twenty-five years in software, from .NET backends to Angular, Vue and
-        NestJS.
+        {PROFILE.bio}
       </p>
       {PROFILE.available && (
         <div className="mt-5.5 flex items-center gap-2.5">
