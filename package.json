@@ -17,6 +17,7 @@
     "@mdx-js/loader": "^3.1.1",
     "@mdx-js/react": "^3.1.1",
     "@next/mdx": "^16.3.5",
+    "@r4ai/remark-callout": "^0.6.3",
     "@vercel/analytics": "^2.0.1",
     "next": "16.3.5",
     "react": "19.2.8",
@@ -24,6 +25,7 @@
     "remark-frontmatter": "^5.0.0",
     "remark-gfm": "^4.0.1",
     "remark-mdx-frontmatter": "^6.0.0",
+    "remark-unwrap-images": "^4.0.1",
     "resend": "^6.26.0"
   },
   "devDependencies": {

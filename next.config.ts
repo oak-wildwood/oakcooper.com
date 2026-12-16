@@ -12,6 +12,12 @@ const withMDX = createMDX({
       "remark-gfm",
       "remark-frontmatter",
       ["remark-mdx-frontmatter", { name: "frontmatter" }],
+      // Obsidian-style callouts, so `> [!aside] Title` written in the vault
+      // becomes an aside here without rewriting.
+      "@r4ai/remark-callout",
+      // A lone image becomes a figure with a button and a dialog, none of
+      // which may sit inside the <p> Markdown wraps it in.
+      "remark-unwrap-images",
     ],
   },
 });

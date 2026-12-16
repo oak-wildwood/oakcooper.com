@@ -237,6 +237,68 @@ body {
     color: var(--color-paper-dim);
   }
 
+  /* Asides: `> [!aside] Title` in the MDX. A second voice beside the prose —
+     Space Grotesk, smaller, under a gold-dim label — so the main text reads
+     straight through without them. Inline on narrow screens; in the right
+     margin, beside the paragraph they follow, from 90rem up. */
+  & .callout {
+    font-family: var(--font-display);
+    font-size: 0.9375rem;
+    font-weight: 400;
+    line-height: 1.6;
+    color: var(--color-paper-mute);
+    border-top: 1px solid var(--color-line-700);
+    padding-top: 0.9rem;
+  }
+
+  & [data-callout-title] {
+    font-family: var(--font-mono);
+    font-size: var(--text-label);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-paper-dim);
+    margin-bottom: 0.5rem;
+  }
+
+  & [data-callout-title]::before {
+    content: "Aside · ";
+    color: var(--color-gold-dim);
+  }
+
+  & [data-callout-body] > * + * {
+    margin-top: 0.75em;
+  }
+
+  & .callout pre {
+    margin-top: 0.75em;
+    padding: 0.75rem 1rem;
+    font-size: 0.8125rem;
+  }
+
+  /* Room for a 16.5rem note beside the centered 680px column. */
+  @media (min-width: 90rem) {
+    & .callout {
+      float: right;
+      clear: right;
+      width: 16.5rem;
+      /* Out past the 680px column into the margin; the negative margin keeps
+         the float from narrowing the prose beside it. */
+      margin: 0.35rem -19.5rem 1.5rem 0;
+    }
+  }
+
+  /* Keep margin notes inside the body, ahead of the tags and author block. */
+  &::after {
+    content: "";
+    display: block;
+    clear: both;
+  }
+
+  & .article-image {
+    margin-block: 2.4em;
+  }
+
   & table {
     display: block;
     overflow-x: auto;
