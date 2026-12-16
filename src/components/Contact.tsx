@@ -1,7 +1,8 @@
+import { sectionNumber } from "@/lib/section-number";
 import { PROFILE, RESUMES } from "@/lib/resume";
 import { ContactForm } from "@/components/ContactForm";
 
-export function Contact() {
+export function Contact({ number }: { number: number }) {
   return (
     <section
       id="contact"
@@ -9,7 +10,9 @@ export function Contact() {
       className="border-t border-line-700 bg-ink-800"
     >
       <div className="mx-auto max-w-[1600px] section-x py-16 lg:py-24">
-        <span className="label">08 &nbsp;/&nbsp; CONTACT</span>
+        <span className="label">
+          {sectionNumber(number)} &nbsp;/&nbsp; CONTACT
+        </span>
 
         <h2
           id="contact-heading"
