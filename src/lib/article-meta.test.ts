@@ -91,4 +91,8 @@ describe("countWords", () => {
     const src = `---\ntitle: x\n---\n\nTwo words.\n\n\`\`\`sh\nnot counted\n\`\`\`\n{/* nor this */}\n<Carousel />\n`;
     expect(countWords(src)).toBe(2);
   });
+
+  it("keeps prose that happens to contain < and >", () => {
+    expect(countWords("latency < 50ms and size > 1MB")).toBe(5);
+  });
 });

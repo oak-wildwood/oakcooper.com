@@ -106,7 +106,7 @@ export function countWords(source: string): number {
     .replace(/^---[\s\S]*?\n---/, "")
     .replace(/```[\s\S]*?```/g, "")
     .replace(/\{\/\*[\s\S]*?\*\/\}/g, "")
-    .replace(/<[^>]+>/g, " ");
+    .replace(/<\/?[A-Za-z][^>]*>/g, " ");
   return prose.split(/\s+/).filter((w) => /\w/.test(w)).length;
 }
 
