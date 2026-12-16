@@ -1,0 +1,46 @@
+---
+title: Resume PDFs versus the parsers
+summary: What five PDF text extractors did to one resume.
+date: 2026-12-16
+tags: [Resumes, PDF]
+draft: false
+---
+
+As part of this job search I tweak my resume constantly, often with a toolkit I've built on Tom Colarusso's [claude-code-job-search](https://github.com/Yodablues/claude-code-job-search) (MIT) that tailors a resume for each job. Recently I also jazzed it up with nicer fonts and some color.
+
+> [!aside] Why I send PDFs
+> A PDF looks exactly the same on a recruiter's laptop as it does on mine: my fonts, my spacing, clickable links, and a two-page resume stays two pages. A Word file usually parses more reliably, but it can reflow on someone else's machine, and the design I worked on is gone.
+
+With all these resume variants, I started to wonder whether my edits were causing applicant tracking systems (ATS) to garble my resume, or worse, drop it. A revision can quietly break how the text extracts even though the PDF looks fine. Those parsers decide whether a human ever sees the resume, and they're black boxes, so I wanted a deterministic way to see my resume the way they do.
+
+> [!aside] What an ATS does with your resume
+> Roughly three steps. First it pulls the raw text out of the file. Then it turns that text into fields: your name, email, each job's title, company and dates, and your skills. Last, it matches and ranks candidates against the job. Employers can tune that last step (knockout questions, keyword searches, match scores), but not the first two. If step one garbles your text, everything after it works from the garbled version.
+
+So I built **[resume-lint](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers)**. It runs the PDF through five open-source text extractors (the same kind of PDF text extraction every parser starts with) and fails if any of them reads different words, or the same words in a different order, than what I wrote. It also flags hidden characters, missing keywords and fonts that won't map to text.
+
+It caught something on its first run. The fancy fonts I'd just added were part of the problem: in my skills section, Vue and TypeScript came out run together with no space between them. The PDF looked perfect. A parser would have read a skill nobody has heard of.
+
+resume-lint lives in my [claude-code-job-search repo](https://github.com/oak-wildwood/claude-code-job-search#resume-lint--does-your-resume-pdf-survive-the-parsers) for now. Setup is three commands, then point it at your PDF and a plain-text copy of the same resume:
+
+```bash
+resume-lint my-resume.pdf --source my-resume.txt --html
+```
+
+Or ask Claude Code with `/resume-lint`. You get a self-contained HTML report you can open or send.
+
+![resume-lint report](/writing/resume-lint-report.png)
+
+> [!aside] Resume in Google Docs?
+> Use File → Download → Plain text for the source and File → Download → PDF for the PDF, and download both again after each edit. Expect the Docs PDF to get flagged for zero-width spaces: Docs adds an invisible character after every bullet, and it's really in the PDF.
+
+> [!aside] No resume handy?
+> The repo includes an invented one, so you can see a full report first:
+>
+> ```bash
+> resume-lint example/resume.pdf --source example/resume.txt --html
+> ```
+
+> [!aside] The fine print
+> resume-lint checks the text-extraction step with open-source tools, not the private parsers inside Workday or Greenhouse. The real test is still whether an application's autofill gets your details right.
+
+Now every revision gets checked, and I can keep tweaking with confidence. Try it out and let me know what you think!
