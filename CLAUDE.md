@@ -87,7 +87,7 @@ The replacement roster, and the design primitive it implies:
 
 | Project | Tier |
 |---|---|
-| Cairn — IFS parts map, public repo | Polished |
+| Cairn — IFS parts map, private repo | Polished |
 | Flytrap — LLM-powered PR review, open source, released as v1 | Polished |
 | Postmarked — postcard-tracking PWA, used daily; needs a design revamp first | Polished |
 | Work Search Log — public repo, tests, a11y, genuinely finished | Polished |
