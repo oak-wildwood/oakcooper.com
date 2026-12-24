@@ -36,7 +36,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Oak Cooper — Senior Frontend / Fullstack Engineer",
   description:
-    "Product engineer who builds the UI and owns the outcome for the user. Twenty-five years in software: .NET, Angular, Vue, NestJS, TypeScript.",
+    "Product engineer who builds the UI and owns the outcome for the user. Twenty-five years in software: .NET, Angular, Vue, NestJS, TypeScript. Open to remote work, full-time or contract.",
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

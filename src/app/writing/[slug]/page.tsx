@@ -2,8 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { AuthorBlock } from "@/components/AuthorBlock";
+import { JsonLd } from "@/components/JsonLd";
 import { ShareButton } from "@/components/ShareButton";
 import { formatDate, getArticle, getArticles } from "@/lib/articles";
+import { articleJsonLd } from "@/lib/json-ld";
 import { SITE_URL } from "@/lib/site";
 
 // Every article is prerendered at build time; any other slug is a 404.
@@ -22,7 +24,7 @@ export async function generateMetadata({
   return {
     title: `${article.title} — Oak Cooper`,
     description: article.summary,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: { "text/markdown": `${url}.md` } },
     // The share image comes from opengraph-image.tsx beside this file.
     openGraph: {
       type: "article",
@@ -47,6 +49,7 @@ export default async function ArticlePage({
 
   return (
     <main className="mx-auto max-w-[1600px] section-x pt-32 pb-24 lg:pt-40">
+      <JsonLd data={articleJsonLd(article)} />
       <article className="mx-auto max-w-[680px]">
         {article.draft && (
           <p className="mb-10 border border-dashed border-line-600 px-4 py-3 font-mono text-label tracking-[0.12em] text-paper-faint">

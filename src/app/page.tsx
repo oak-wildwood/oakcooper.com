@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
 import { Experience } from "@/components/Experience";
@@ -6,7 +7,14 @@ import { Work } from "@/components/Work";
 import { Writing } from "@/components/Writing";
 import { Testimonials } from "@/components/Testimonials";
 import { Contact } from "@/components/Contact";
+import { JsonLd } from "@/components/JsonLd";
 import { getArticles } from "@/lib/articles";
+import { profileJsonLd } from "@/lib/json-ld";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/", types: { "text/markdown": "/index.md" } },
+  openGraph: { type: "profile", url: "/", siteName: "Oak Cooper" },
+};
 
 /**
  * One long scroll. Claim first, evidence after: who I am and what I have done,
@@ -25,6 +33,7 @@ export default async function Page() {
   const next = hasWriting ? 7 : 6;
   return (
     <main>
+      <JsonLd data={profileJsonLd()} />
       <Hero />
       <About />
       <Experience />

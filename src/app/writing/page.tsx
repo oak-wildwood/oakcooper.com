@@ -9,7 +9,10 @@ export const metadata: Metadata = {
     "Short pieces on things I tested, measured or got wrong, written up so the next person doesn't have to.",
   alternates: {
     canonical: "/writing",
-    types: { "application/rss+xml": "/writing/feed.xml" },
+    types: {
+      "application/rss+xml": "/writing/feed.xml",
+      "text/markdown": "/writing.md",
+    },
   },
 };
 

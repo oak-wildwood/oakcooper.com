@@ -1,6 +1,7 @@
 import { sectionNumber } from "@/lib/section-number";
 import { PROFILE, RESUMES } from "@/lib/resume";
 import { ContactForm } from "@/components/ContactForm";
+import { OpenToWork } from "@/components/OpenToWork";
 
 export function Contact({ number }: { number: number }) {
   return (
@@ -21,18 +22,7 @@ export function Contact({ number }: { number: number }) {
           Let&rsquo;s talk.
         </h2>
 
-        {PROFILE.available && (
-          <div className="mt-7 flex items-center gap-2.5">
-            <span
-              className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
-              style={{ boxShadow: "0 0 7px rgba(232,201,140,.8)" }}
-            />
-            <span className="font-mono text-label font-semibold tracking-[0.1em] text-gold">
-              OPEN TO WORK — FRONTEND &amp; FULLSTACK · REMOTE · FULL-TIME OR
-              CONTRACT
-            </span>
-          </div>
-        )}
+        <OpenToWork className="mt-7" />
 
         <div className="mt-11 flex flex-wrap gap-2.5">
           {[
