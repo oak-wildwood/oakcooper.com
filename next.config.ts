@@ -29,9 +29,7 @@ const nextConfig: NextConfig = {
     };
   },
   async headers() {
-    const vary = { key: "Vary", value: "Accept" };
     return [
-      { source: "/", headers: [vary] },
       {
         // HTML only: the Markdown response has its own Link, to the canonical.
         source: "/",
@@ -44,8 +42,6 @@ const nextConfig: NextConfig = {
           },
         ],
       },
-      { source: "/writing", headers: [vary] },
-      { source: "/writing/:slug([a-z0-9-]+)", headers: [vary] },
     ];
   },
 };
