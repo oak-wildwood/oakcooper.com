@@ -367,9 +367,8 @@ shorter post that links back. Decided in a design session:
 ### Search engines and agents — built 2026-12-24
 
 - **Open to work** is one object, `AVAILABILITY` in `resume.ts`. The hero, contact
-  section, article author block, structured data and every Markdown file read it.
-  Set `open: false` there to turn it off everywhere (then trim the last sentence
-  of the description in `layout.tsx`).
+  section, article author block, meta description, structured data and every Markdown file read it.
+  Set `open: false` there to turn it off everywhere.
 - **Markdown twins.** `/llms.txt`, `/index.md`, `/writing.md` and
   `/writing/<slug>.md` are generated from the page data (`src/lib/markdown.ts`), so
   there is no second copy to maintain. A page's own URL also returns Markdown when
