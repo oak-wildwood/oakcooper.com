@@ -217,7 +217,6 @@ export const PROJECTS: Project[] = [
     blurb:
       "A radial map for Internal Family Systems parts work. Self fixed at the center, parts placed around it by role, connected by lines that show how they relate.",
     stack: ["Svelte", "D3", "TypeScript", "SVG"],
-    repo: "https://github.com/oak-wildwood/cairn",
     screens: [
       {
         src: "/screens/cairn/detail.png",
