@@ -60,7 +60,12 @@ test("agents can find the site and read it as Markdown", async ({
 }) => {
   const robots = await (await request.get("/robots.txt")).text();
   expect(robots).toContain("Sitemap: https://oakcooper.com/sitemap.xml");
-  expect(robots).not.toContain("Disallow");
+  // Articles are closed to AI training crawlers, and to nobody else.
+  const groups = robots.split(/\n\s*\n/);
+  const closed = groups.filter((g) => g.includes("Disallow: /writing"));
+  expect(closed.join()).toContain("User-Agent: GPTBot");
+  expect(closed.join()).not.toMatch(/User-Agent: (\*|.*Search|.*-User)/);
+  expect(robots.match(/Disallow: (?!\/writing$)/m)).toBeNull();
 
   const sitemap = await (await request.get("/sitemap.xml")).text();
   const llms = await (await request.get("/llms.txt")).text();

@@ -374,7 +374,10 @@ shorter post that links back. Decided in a design session:
   `/writing/<slug>.md` are generated from the page data (`src/lib/markdown.ts`), so
   there is no second copy to maintain. A page's own URL also returns Markdown when
   the request's `Accept` header asks for it (rewrites in `next.config.ts`).
-- **Crawling.** `robots.ts` allows everyone, AI crawlers included; `sitemap.ts` lists
+- **AI training: not on the articles** (Oak, 2026-12-25). `robots.ts` keeps training
+  crawlers out of `/writing` and sets `ai-train=no` for the rest. AI search and live
+  lookups stay allowed. Named crawlers change, so recheck the list now and then.
+- **Crawling.** Otherwise `robots.ts` allows everyone; `sitemap.ts` lists
   the pages, articles and both resumes. JSON-LD: `ProfilePage` at home, `BlogPosting`
   on articles.
 - The email address stays out of all of it, for the same reason the Hero has no
