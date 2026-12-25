@@ -105,3 +105,37 @@ test("home page describes Oak in structured data", async ({ page }) => {
   expect(data["@type"]).toBe("ProfilePage");
   expect(data.mainEntity.seeks.description).toContain("open to work");
 });
+
+test("acorn.oakcooper.com redirects to the Acorn Gallery", async ({
+  request,
+}) => {
+  const locationOf = async (path: string, host = "acorn.oakcooper.com") => {
+    const res = await request.get(path, {
+      headers: { Host: host },
+      maxRedirects: 0,
+    });
+    return [res.status(), res.headers()["location"]];
+  };
+  const home = [307, "https://home.acorngallery.workers.dev/"];
+
+  expect(await locationOf("/thank-you-tree")).toEqual([
+    307,
+    "https://thank-you-tree.acorngallery.workers.dev/",
+  ]);
+  // An acorn that shares a name with a page here still goes to the acorn.
+  expect(await locationOf("/writing")).toEqual([
+    307,
+    "https://writing.acorngallery.workers.dev/",
+  ]);
+  // Everything that isn't an acorn name goes to the gallery, and nowhere else.
+  for (const path of ["/", "/a/b", "/favicon.ico", "/evil.com%2F", "/a@b"]) {
+    expect(await locationOf(path), path).toEqual(home);
+  }
+
+  // The main site keeps its own pages.
+  expect(await locationOf("/", "oakcooper.com")).toEqual([200, undefined]);
+  expect(await locationOf("/thank-you-tree", "oakcooper.com")).toEqual([
+    404,
+    undefined,
+  ]);
+});
