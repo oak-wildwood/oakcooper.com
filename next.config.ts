@@ -6,7 +6,31 @@ const wantsMarkdown = [
   { type: "header" as const, key: "accept", value: "(.*)text/markdown(.*)" },
 ];
 
+/** Matches only the acorn short-link host, so the main site is unaffected. */
+const onAcornHost = [{ type: "host" as const, value: "acorn.oakcooper.com" }];
+
 const nextConfig: NextConfig = {
+  // acorn.oakcooper.com/<name> goes to that acorn in the Acorn Gallery, where
+  // every acorn is a subdomain, so a new one works here without a deploy. The
+  // pattern allows only what the gallery allows in a name. Anything else on the
+  // host goes to the gallery's home page. Temporary (307), because the bare
+  // address may become a gallery page on this site.
+  async redirects() {
+    return [
+      {
+        source: "/:acorn([a-z0-9]+(?:-[a-z0-9]+)*)",
+        has: onAcornHost,
+        destination: "https://:acorn.acorngallery.workers.dev",
+        permanent: false,
+      },
+      {
+        source: "/(.*)",
+        has: onAcornHost,
+        destination: "https://home.acorngallery.workers.dev",
+        permanent: false,
+      },
+    ];
+  },
   // Every page has a Markdown twin, at its own .md address and at the page's
   // address for clients that ask for Markdown.
   async rewrites() {
