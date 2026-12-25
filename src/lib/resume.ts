@@ -1,12 +1,23 @@
 /** Content from the 2026 resume, trimmed for reading on screen. */
 
+/** What Oak is looking for. Every surface that says "open to work" (the page,
+ *  the structured data, llms.txt) reads this, so they can't disagree. */
+export const AVAILABILITY = {
+  open: true,
+  roles: "Frontend & fullstack",
+  location: "Remote",
+  terms: "Full-time or contract",
+  /** The same facts as one sentence, for text read out of context. */
+  statement:
+    "Oak Cooper is open to work and looking for senior frontend and fullstack engineering roles: remote, full-time or contract.",
+} as const;
+
 export const PROFILE = {
   name: "Oak Cooper",
   title: "Senior Frontend / Fullstack Engineer",
   email: "oak@oakcooper.com",
   linkedin: "https://linkedin.com/in/oakcooper",
   github: "https://github.com/oak-wildwood",
-  available: true,
   /** The short version, for the author block at the end of each article. */
   bio: "I build the UI, and I own whether it works for the user once it ships. Twenty-five years in software, from .NET backends to Angular, Vue and NestJS.",
   claim:

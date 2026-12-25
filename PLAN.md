@@ -364,6 +364,26 @@ shorter post that links back. Decided in a design session:
 - Still open: article page details (code highlighting, figures, a carousel for
   extractor output), the index layout, OG images, canonical URLs, RSS.
 
+### Search engines and agents — built 2026-12-24
+
+- **Open to work** is one object, `AVAILABILITY` in `resume.ts`. The hero, contact
+  section, article author block, meta description, structured data and every Markdown file read it.
+  Set `open: false` there to turn it off everywhere.
+- **Markdown twins.** `/llms.txt`, `/index.md`, `/writing.md` and
+  `/writing/<slug>.md` are generated from the page data (`src/lib/markdown.ts`), so
+  there is no second copy to maintain. A page's own URL also returns Markdown when
+  the request's `Accept` header asks for it (rewrites in `next.config.ts`).
+- **AI training: not on the articles** (Oak, 2026-12-25). `robots.ts` keeps training
+  crawlers out of `/writing` and sets `ai-train=no` for the rest. AI search and live
+  lookups stay allowed. Named crawlers change, so recheck the list now and then.
+- **Crawling.** Otherwise `robots.ts` allows everyone; `sitemap.ts` lists
+  the pages, articles and both resumes. JSON-LD: `ProfilePage` at home, `BlogPosting`
+  on articles.
+- The email address stays out of all of it, for the same reason the Hero has no
+  mailto. A test enforces this.
+- Google ignores llms.txt; crawlable HTML, the sitemap and the structured data are
+  what search uses. The Markdown is for agents reading the site for someone.
+
 ### 5. Phase 4 — Server features
 
 Contact form as a **Server Action** (Oak writes this — highest-value learning in the

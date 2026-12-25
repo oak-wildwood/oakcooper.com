@@ -1,3 +1,4 @@
+import { OpenToWork } from "@/components/OpenToWork";
 import { VISIBLE_PROJECTS } from "@/lib/projects";
 import { PROFILE, RESUMES } from "@/lib/resume";
 
@@ -46,8 +47,8 @@ export function Hero() {
           */}
 
           <h1 className="mt-6.5 text-[clamp(3.5rem,7.5vw,6.5rem)] font-medium leading-[0.9] tracking-[-0.05em]">
-            Oak
-            <br />
+            {/* The space keeps text extractors from reading "OakCooper". */}
+            Oak <br />
             Cooper
           </h1>
 
@@ -59,6 +60,8 @@ export function Hero() {
           <p className="mt-8.5 max-w-[48ch] font-read text-[19px] leading-[1.65] text-paper-dim">
             {PROFILE.claim}
           </p>
+
+          <OpenToWork className="mt-8.5" />
 
           {/* External links a recruiter needs before any scrolling happens.
               No mailto here — it's a scraper target; the contact form (linked

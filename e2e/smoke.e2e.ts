@@ -54,3 +54,54 @@ test("draft articles stay off the production site", async ({ page }) => {
     expect((await page.goto("/writing"))?.status()).toBe(200);
   }
 });
+
+test("agents can find the site and read it as Markdown", async ({
+  request,
+}) => {
+  const robots = await (await request.get("/robots.txt")).text();
+  expect(robots).toContain("Sitemap: https://oakcooper.com/sitemap.xml");
+  // Articles are closed to AI training crawlers, and to nobody else.
+  const groups = robots.split(/\n\s*\n/);
+  const closed = groups.filter((g) => g.includes("Disallow: /writing"));
+  expect(closed.join()).toContain("User-Agent: GPTBot");
+  expect(closed.join()).not.toMatch(/User-Agent: (\*|.*Search|.*-User)/);
+  expect(robots.match(/Disallow: (?!\/writing$)/m)).toBeNull();
+
+  const sitemap = await (await request.get("/sitemap.xml")).text();
+  const llms = await (await request.get("/llms.txt")).text();
+  expect(llms).toContain("open to work");
+
+  // The page's own address, and its .md twin, both serve Markdown.
+  const pages = ["/", ...published.map((a) => `/writing/${a.slug}`)];
+  for (const url of pages) {
+    const html = await request.get(url, { headers: { Accept: "text/html" } });
+    expect(html.headers()["content-type"]).toContain("text/html");
+
+    for (const res of [
+      await request.get(url, { headers: { Accept: "text/markdown" } }),
+      await request.get(url === "/" ? "/index.md" : `${url}.md`),
+    ]) {
+      expect(res.status(), url).toBe(200);
+      expect(res.headers()["content-type"]).toContain("text/markdown");
+      expect(res.headers()["link"]).toContain('rel="canonical"');
+      expect(await res.text()).toMatch(/^# /);
+    }
+  }
+
+  for (const { slug } of published) expect(sitemap).toContain(slug);
+  for (const { slug } of drafts) {
+    expect(sitemap).not.toContain(slug);
+    expect(llms).not.toContain(slug);
+    expect((await request.get(`/writing/${slug}.md`)).status()).toBe(404);
+  }
+});
+
+test("home page describes Oak in structured data", async ({ page }) => {
+  await page.goto("/");
+  const json = await page
+    .locator('script[type="application/ld+json"]')
+    .textContent();
+  const data = JSON.parse(json ?? "");
+  expect(data["@type"]).toBe("ProfilePage");
+  expect(data.mainEntity.seeks.description).toContain("open to work");
+});

@@ -3,6 +3,7 @@ import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { Menu } from "@/components/Menu";
 import { getArticles } from "@/lib/articles";
+import { AVAILABILITY } from "@/lib/resume";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -35,8 +36,13 @@ const jetbrainsMono = localFont({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: "Oak Cooper — Senior Frontend / Fullstack Engineer",
-  description:
+  description: [
     "Product engineer who builds the UI and owns the outcome for the user. Twenty-five years in software: .NET, Angular, Vue, NestJS, TypeScript.",
+    AVAILABILITY.open &&
+      `Open to work: ${AVAILABILITY.location.toLowerCase()}, ${AVAILABILITY.terms.toLowerCase()}.`,
+  ]
+    .filter(Boolean)
+    .join(" "),
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {

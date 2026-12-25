@@ -40,6 +40,16 @@ export const getArticles = cache(async (): Promise<ArticleMeta[]> =>
   visibleArticles(await loadAll(), draftsVisible(process.env)),
 );
 
+/** An article's MDX source, frontmatter included. Undefined if not visible. */
+export async function getArticleSource(slug: string) {
+  const meta = (await getArticles()).find((a) => a.slug === slug);
+  if (!meta) return undefined;
+  return {
+    meta,
+    source: await readFile(path.join(DIR, `${slug}.mdx`), "utf8"),
+  };
+}
+
 export async function getArticle(slug: string) {
   const meta = (await getArticles()).find((a) => a.slug === slug);
   if (!meta) return undefined;

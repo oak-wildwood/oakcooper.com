@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { OpenToWork } from "@/components/OpenToWork";
 import { PROFILE, RESUMES } from "@/lib/resume";
 
 /**
@@ -29,17 +30,7 @@ export function AuthorBlock() {
       <p className="mt-5.5 max-w-[52ch] font-read text-lg font-light leading-[1.65] text-paper-dim">
         {PROFILE.bio}
       </p>
-      {PROFILE.available && (
-        <div className="mt-5.5 flex items-center gap-2.5">
-          <span
-            className="h-1.5 w-1.5 shrink-0 rounded-full bg-gold"
-            style={{ boxShadow: "0 0 7px rgba(232,201,140,.8)" }}
-          />
-          <span className="font-mono text-label font-semibold tracking-[0.18em] text-gold">
-            OPEN TO WORK · REMOTE · FULL-TIME OR CONTRACT
-          </span>
-        </div>
-      )}
+      <OpenToWork className="mt-5.5" />
       <div className="mt-7.5 flex flex-wrap gap-2.5">
         <Link
           href="/#work"
